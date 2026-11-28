@@ -6,6 +6,7 @@ import {
   pricingEntryFor,
   cheapestEntry,
   filterByBasis,
+  priceStats,
   pricingItemListJsonLd,
 } from "./pricing";
 
@@ -105,6 +106,48 @@ describe("cheapestEntry", () => {
         expect(e.priceFromUsd, e.id).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("priceStats", () => {
+  it("공개 진입가 기준 최저/중앙값/최고가와 구매 가능 수를 집계한다", () => {
+    const stats = priceStats();
+    const priced = pricingEntries
+      .map((e) => e.priceFromUsd)
+      .filter((v): v is number => typeof v === "number");
+    expect(stats.count).toBe(priced.length);
+    expect(stats.minUsd).toBe(Math.min(...priced));
+    expect(stats.maxUsd).toBe(Math.max(...priced));
+    expect(stats.purchasableNow).toBe(
+      pricingEntries.filter((e) => e.basis === "purchase" && e.priceFromUsd !== undefined)
+        .length,
+    );
+    // 중앙값은 최저~최고 사이에 있어야 한다.
+    expect(stats.medianUsd!).toBeGreaterThanOrEqual(stats.minUsd!);
+    expect(stats.medianUsd!).toBeLessThanOrEqual(stats.maxUsd!);
+  });
+
+  it("홀수 개는 가운데 값, 짝수 개는 가운데 두 값의 평균(반올림)", () => {
+    const mk = (id: string, priceFromUsd: number) =>
+      ({ ...pricingEntries[0], id, priceFromUsd, basis: "purchase" }) as (typeof pricingEntries)[number];
+    const odd = priceStats([mk("a", 10), mk("b", 30), mk("c", 20)]);
+    expect(odd.medianUsd).toBe(20);
+    const even = priceStats([mk("a", 10), mk("b", 30)]);
+    expect(even.medianUsd).toBe(20); // (10+30)/2
+    const evenRound = priceStats([mk("a", 10), mk("b", 15)]);
+    expect(evenRound.medianUsd).toBe(13); // round(12.5)
+  });
+
+  it("가격 공개 항목이 없으면 모든 값이 null/0", () => {
+    const noPrice = pricingEntries.map((e) => ({ ...e, priceFromUsd: undefined }));
+    const stats = priceStats(noPrice);
+    expect(stats).toEqual({
+      count: 0,
+      purchasableNow: 0,
+      minUsd: null,
+      medianUsd: null,
+      maxUsd: null,
+    });
   });
 });
 

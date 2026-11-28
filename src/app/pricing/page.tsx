@@ -6,9 +6,14 @@ import {
   basisLabel,
   cheapestEntry,
   filterByBasis,
+  priceStats,
   pricingItemListJsonLd,
   type PricingBasis,
 } from "@/data/pricing";
+
+// USD 요약값 표기(천단위 구분). 값이 없으면 "—".
+const fmtUsd = (v: number | null) =>
+  v === null ? "—" : `US$${v.toLocaleString("en-US")}`;
 
 // sitemap.ts·layout.ts 와 동일한 사이트 출처.
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
@@ -45,6 +50,7 @@ export default async function PricingPage({
   const entries = filterByBasis(pricingEntries, basis);
   const activeBasis = basis && basis in basisLabel ? basis : undefined;
   const cheapest = cheapestEntry(entries);
+  const stats = priceStats(entries);
   const chipBase =
     "rounded-full border px-3 py-1 text-sm transition-colors";
   const chipInactive =
@@ -82,6 +88,28 @@ export default async function PricingPage({
               ({entries.length}종)
             </span>
           </div>
+        )}
+
+        {/* 가격 인텔리전스 요약 — 공개 진입가 분포를 한눈에(필터 적용 시 함께 갱신). */}
+        {stats.count > 0 && (
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { label: "최저 진입가", value: fmtUsd(stats.minUsd) },
+              { label: "중앙값", value: fmtUsd(stats.medianUsd) },
+              { label: "최고 진입가", value: fmtUsd(stats.maxUsd) },
+              { label: "바로 구매 가능", value: `${stats.purchasableNow}종` },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900/40"
+              >
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">{s.label}</dt>
+                <dd className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         )}
 
         {/* 구매 형태 필터 — 창업자가 "바로 살 수 있는(구매)" 모델만 추리기 좋게. */}
