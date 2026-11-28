@@ -100,6 +100,38 @@ export const pricingEntries: PricingEntry[] = [
     ],
   },
   {
+    id: "engineai-t800",
+    priceFromUsd: 25000,
+    robotId: "engineai-t800",
+    model: "EngineAI T800",
+    maker: "EngineAI",
+    country: "China",
+    priceLabel: "US$25,000(Basic)~50,000(Max)",
+    basis: "purchase",
+    availability: "사전예약(2025년 12월 2일 양산 출시)",
+    note: "Basic 약 US$25,000(¥180,000), Eco(오픈소스)·Pro·Max로 올라갈수록 손·자유도 추가. 2만 달러대 공격적 가격의 풀사이즈 범용 휴머노이드.",
+    sources: [
+      { url: "https://en.wikipedia.org/wiki/Engine_AI", fetchedAt: "2026-11-29T00:00:00.000Z", verified: true },
+      { url: "https://chinabizinsider.com/chinese-startup-engineai-unveils-t800-humanoid-robot-with-combat-style-capabilities-at-25-000/", fetchedAt: "2026-11-29T00:00:00.000Z", verified: false },
+    ],
+  },
+  {
+    id: "kepler-k2",
+    priceFromUsd: 30000,
+    robotId: "kepler-k2",
+    model: "Kepler Forerunner K2",
+    maker: "Kepler Robotics",
+    country: "China",
+    priceLabel: "약 US$30,000 (기본형)",
+    basis: "purchase",
+    availability: "한정 양산(2025년 ICRA 공개)",
+    note: "자체 유성 롤러 스크류 액추에이터·100 TOPS 연산·손당 11자유도. 양팔 30kg 적재의 산업용 휴머노이드로 저가 라인 경쟁 사례.",
+    sources: [
+      { url: "https://www.therobotreport.com/kepler-robotics-showcases-k2-bumblebee-icra-2025/", fetchedAt: "2026-11-29T00:00:00.000Z", verified: true },
+      { url: "https://humanoidintel.ai/robots/kepler-forerunner/", fetchedAt: "2026-11-29T00:00:00.000Z", verified: false },
+    ],
+  },
+  {
     id: "unitree-h2",
     priceFromUsd: 29900,
     robotId: "unitree-h2",
@@ -205,4 +237,39 @@ export function cheapestEntry(
     if (min === null || e.priceFromUsd < (min.priceFromUsd ?? Infinity)) return e;
     return min;
   }, null);
+}
+
+// 가격 인텔리전스 요약 — 창업자가 진입 비용 분포를 한눈에 보도록
+// priceFromUsd 가 공개된 항목 기준 최저/중앙값/최고가와 "지금 구매 가능(purchase)" 수를 집계한다.
+export type PriceStats = {
+  count: number; // priceFromUsd 가 있는 항목 수
+  purchasableNow: number; // basis==="purchase" 이면서 priceFromUsd 가 있는 항목 수
+  minUsd: number | null;
+  medianUsd: number | null;
+  maxUsd: number | null;
+};
+
+export function priceStats(
+  entries: PricingEntry[] = pricingEntries,
+): PriceStats {
+  const priced = entries.filter(
+    (e): e is PricingEntry & { priceFromUsd: number } =>
+      typeof e.priceFromUsd === "number",
+  );
+  const values = priced.map((e) => e.priceFromUsd).sort((a, b) => a - b);
+  const count = values.length;
+  if (count === 0) {
+    return { count: 0, purchasableNow: 0, minUsd: null, medianUsd: null, maxUsd: null };
+  }
+  // 중앙값 — 짝수 개면 가운데 두 값의 평균(반올림).
+  const mid = Math.floor(count / 2);
+  const medianUsd =
+    count % 2 === 0 ? Math.round((values[mid - 1] + values[mid]) / 2) : values[mid];
+  return {
+    count,
+    purchasableNow: priced.filter((e) => e.basis === "purchase").length,
+    minUsd: values[0],
+    medianUsd,
+    maxUsd: values[count - 1],
+  };
 }

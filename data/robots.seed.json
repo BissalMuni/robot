@@ -502,5 +502,41 @@
       { "url": "https://www.humanoid-robots.io/robot/4ne-1-gen-3-5-by-neura-robotics", "fetchedAt": "2026-11-02T00:00:00.000Z", "verified": true },
       { "url": "https://blog.robozaps.com/b/neura-robotics-4ne1-review", "fetchedAt": "2026-11-02T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "engineai-t800",
+    "name": "T800",
+    "manufacturer": "EngineAI",
+    "country": "China",
+    "year": 2025,
+    "category": "general",
+    "status": "commercial",
+    "height": 173,
+    "weight": 75,
+    "dof": 29,
+    "description": "중국 선전 EngineAI의 풀사이즈 범용 휴머노이드. 2025년 12월 2일 양산 버전을 공식 출시했으며 최대 450Nm 관절 토크와 초당 3m 이상의 보행 속도를 낸다. Basic(약 2.5만 달러)·Eco(오픈소스)·Pro·Max 네 에디션으로 판매해 2만 달러대라는 공격적 가격으로 범용 휴머노이드 대중화를 노린다. 창업 관점에서 중저가 산업용 휴머노이드 경쟁 구도를 보여주는 사례다.",
+    "images": [],
+    "sources": [
+      { "url": "https://en.wikipedia.org/wiki/Engine_AI", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": true },
+      { "url": "https://chinabizinsider.com/chinese-startup-engineai-unveils-t800-humanoid-robot-with-combat-style-capabilities-at-25-000/", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": false }
+    ]
+  },
+  {
+    "id": "kepler-k2",
+    "name": "Forerunner K2 Bumblebee",
+    "manufacturer": "Kepler Robotics",
+    "country": "China",
+    "year": 2025,
+    "category": "industrial",
+    "status": "commercial",
+    "height": 175,
+    "weight": 75,
+    "dof": 52,
+    "description": "중국 상하이 Kepler Robotics의 산업용 휴머노이드. 자체 유성 롤러 스크류 액추에이터와 80여 개 센서, 100 TOPS 온보드 연산을 탑재하고 손당 11자유도의 정교한 손을 갖췄다. 양팔 합산 30kg 적재, 1시간 충전으로 최대 8시간 가동이 가능하며 기본형이 약 3만 달러로 ICRA 2025에서 공개돼 한정 양산에 들어갔다. 저가 산업용 휴머노이드 경쟁사 분석에 유용하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://www.therobotreport.com/kepler-robotics-showcases-k2-bumblebee-icra-2025/", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": true },
+      { "url": "https://humanoidintel.ai/robots/kepler-forerunner/", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
