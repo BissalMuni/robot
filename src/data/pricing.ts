@@ -274,3 +274,18 @@ export function priceStats(
     maxUsd: values[count - 1],
   };
 }
+
+// 국내(한국) 유통 여부 판별 — availability/note 에 한국 판매 표시가 있으면 true.
+// 창업자가 "지금 한국에서 바로 살 수 있는가"를 빠르게 거르도록 하는 파생 신호.
+// 데이터 스키마를 바꾸지 않고 기존 텍스트에서 유추한다(동작 보존).
+const KOREA_MARKERS = /한국|국내|이마트|일렉트로마트|대리점|₩/;
+export function isKoreaAvailable(entry: PricingEntry): boolean {
+  return KOREA_MARKERS.test(`${entry.availability} ${entry.note ?? ""}`);
+}
+
+// 국내 구매 가능 항목 수(요약 배지용).
+export function koreaAvailableCount(
+  entries: PricingEntry[] = pricingEntries,
+): number {
+  return entries.filter(isKoreaAvailable).length;
+}

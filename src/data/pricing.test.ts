@@ -7,6 +7,8 @@ import {
   cheapestEntry,
   filterByBasis,
   priceStats,
+  isKoreaAvailable,
+  koreaAvailableCount,
   pricingItemListJsonLd,
 } from "./pricing";
 
@@ -148,6 +150,37 @@ describe("priceStats", () => {
       medianUsd: null,
       maxUsd: null,
     });
+  });
+});
+
+describe("isKoreaAvailable / koreaAvailableCount", () => {
+  const base = pricingEntries[0];
+
+  it("availability·note 의 한국 유통 표시를 감지한다", () => {
+    expect(
+      isKoreaAvailable({ ...base, availability: "판매 중 · 한국은 이마트 판매", note: undefined }),
+    ).toBe(true);
+    expect(isKoreaAvailable({ ...base, availability: "판매 중", note: "국내 대리점 입점" })).toBe(true);
+    expect(isKoreaAvailable({ ...base, availability: "₩31,000,000", note: undefined })).toBe(true);
+  });
+
+  it("한국 표시가 없으면 false", () => {
+    expect(
+      isKoreaAvailable({ ...base, availability: "Pre-order (US shipping)", note: "global only" }),
+    ).toBe(false);
+  });
+
+  it("Unitree G1 은 이마트 채널로 국내 구매 가능으로 표시된다(실데이터)", () => {
+    const g1 = pricingEntries.find((e) => e.robotId === "unitree-g1");
+    expect(g1).toBeDefined();
+    expect(isKoreaAvailable(g1!)).toBe(true);
+  });
+
+  it("koreaAvailableCount 는 전체 isKoreaAvailable 수와 일치한다", () => {
+    expect(koreaAvailableCount()).toBe(
+      pricingEntries.filter(isKoreaAvailable).length,
+    );
+    expect(koreaAvailableCount([])).toBe(0);
   });
 });
 

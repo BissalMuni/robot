@@ -7,6 +7,8 @@ import {
   cheapestEntry,
   filterByBasis,
   priceStats,
+  isKoreaAvailable,
+  koreaAvailableCount,
   pricingItemListJsonLd,
   type PricingBasis,
 } from "@/data/pricing";
@@ -51,6 +53,7 @@ export default async function PricingPage({
   const activeBasis = basis && basis in basisLabel ? basis : undefined;
   const cheapest = cheapestEntry(entries);
   const stats = priceStats(entries);
+  const koreaCount = koreaAvailableCount(entries);
   const chipBase =
     "rounded-full border px-3 py-1 text-sm transition-colors";
   const chipInactive =
@@ -112,6 +115,13 @@ export default async function PricingPage({
           </dl>
         )}
 
+        {koreaCount > 0 && (
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-400">
+            <span aria-hidden>🇰🇷</span>
+            이 중 <span className="font-semibold text-zinc-900 dark:text-zinc-100">{koreaCount}종</span>은 국내(한국)에서 바로 구매할 수 있습니다.
+          </p>
+        )}
+
         {/* 구매 형태 필터 — 창업자가 "바로 살 수 있는(구매)" 모델만 추리기 좋게. */}
         <nav aria-label="구매 형태 필터" className="mt-4 flex flex-wrap gap-2">
           <Link
@@ -169,6 +179,11 @@ export default async function PricingPage({
                     <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                       {e.model}
                     </div>
+                  )}
+                  {isKoreaAvailable(e) && (
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                      🇰🇷 국내 판매
+                    </span>
                   )}
                   {e.note && (
                     <p className="mt-1 max-w-xs text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
