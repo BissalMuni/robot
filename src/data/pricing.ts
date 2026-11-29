@@ -77,10 +77,11 @@ export const pricingEntries: PricingEntry[] = [
     country: "China",
     priceLabel: "US$13,500–16,000 (기본형)",
     basis: "purchase",
-    availability: "판매 중",
-    note: "2024년 양산. 연구·개발 플랫폼으로 널리 보급. 프로그래밍용 EDU 구성은 더 높은 가격대.",
+    availability: "판매 중 · 한국은 이마트 일렉트로마트 영등포점에서 ₩31,000,000에 정식 판매",
+    note: "2024년 양산. 연구·개발 플랫폼으로 널리 보급. 프로그래밍용 EDU 구성은 더 높은 가격대. 2026년 1월 이마트가 일렉트로마트 영등포점에 로봇 매대를 열어 G1 등 로봇 14종을 전시·판매 — 국내 대형 유통 채널을 통한 휴머노이드 소매 판매 첫 사례.",
     sources: [
       { url: "https://www.unitree.com/g1", fetchedAt: "2026-10-29T00:00:00.000Z", verified: true },
+      { url: "https://www.digitaltoday.co.kr/news/articleView.html?idxno=625520", fetchedAt: "2026-11-30T00:00:00.000Z", verified: true },
     ],
   },
   {

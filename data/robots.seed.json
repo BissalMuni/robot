@@ -538,5 +538,23 @@
       { "url": "https://www.therobotreport.com/kepler-robotics-showcases-k2-bumblebee-icra-2025/", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": true },
       { "url": "https://humanoidintel.ai/robots/kepler-forerunner/", "fetchedAt": "2026-11-29T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "astribot-s1",
+    "name": "S1",
+    "manufacturer": "Astribot (Stardust Intelligence)",
+    "country": "China",
+    "year": 2025,
+    "category": "general",
+    "status": "commercial",
+    "height": 170,
+    "weight": 80,
+    "dof": 23,
+    "description": "중국 선전 Astribot(星尘智能)의 모방학습 기반 양팔 세미휴머노이드. 7자유도 양팔·4자유도 몸통·2자유도 머리·이동형 베이스로 총 23자유도이며 엔드이펙터 속도 10m/s, 반복 정밀도 ±0.1mm, 팔당 가반 5kg을 낸다. 2025년 말 중국에서 한정 상용화되어 2026년 미국·독일·일본·한국 등으로 확대 중이다. 가격은 프로젝트별 견적(연구용 약 ¥500,000대)이며, 모방학습 데이터 수집에 강점이 있어 가정·서비스 작업 자동화 경쟁사 분석에 유용하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://www.robotxyz.ai/en/robots/astribot-s1", "fetchedAt": "2026-11-30T00:00:00.000Z", "verified": true },
+      { "url": "https://blog.robozaps.com/b/astribot-s1-review", "fetchedAt": "2026-11-30T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
