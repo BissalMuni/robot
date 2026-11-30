@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { marketForecasts, type MarketForecast } from "@/data/market";
+import { sortByValuation, type CompanyFunding } from "@/data/funding";
+import { countryWithFlag } from "@/lib/robots/country";
 
 // 창업 리서치 동선: 시장 전망 → 가격 → 공급사 → 통계로 이어지는 관련 페이지.
 const RELATED = [
@@ -11,9 +13,9 @@ const RELATED = [
 ];
 
 export const metadata = pageMetadata({
-  title: "시장 전망 | 휴머노이드 로봇",
+  title: "시장 전망·투자 현황 | 휴머노이드 로봇",
   description:
-    "주요 금융기관이 내놓은 휴머노이드 로봇 시장 규모·대수 전망을 출처와 함께 정리했습니다. Goldman Sachs(2035년 ~US$138B), Morgan Stanley(2050년 ~US$5조) 등 창업·투자 판단에 필요한 숫자를 한눈에.",
+    "주요 금융기관의 휴머노이드 로봇 시장 규모·대수 전망과 Figure·Apptronik·1X 등 경쟁사의 펀딩·밸류에이션을 출처와 함께 정리했습니다. 창업·투자 판단에 필요한 숫자를 한눈에.",
   path: "/market",
 });
 
@@ -66,10 +68,83 @@ function ForecastCard({ forecast }: { forecast: MarketForecast }) {
   );
 }
 
+// 경쟁사 투자 현황 카드 — 누적 조달·밸류에이션·주도 투자자를 출처와 함께.
+function FundingCard({ funding }: { funding: CompanyFunding }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          {funding.robotId ? (
+            <Link
+              href={`/robots/${funding.robotId}`}
+              className="underline-offset-2 hover:underline"
+            >
+              {funding.company}
+            </Link>
+          ) : (
+            funding.company
+          )}
+        </h3>
+        <span className="shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+          {countryWithFlag(funding.country)}
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">밸류에이션</p>
+          <p className="font-mono text-lg font-semibold text-emerald-700 dark:text-emerald-300">
+            {funding.valuationLabel}
+          </p>
+        </div>
+        <div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">누적 조달</p>
+          <p className="font-mono text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+            {funding.totalRaisedLabel}
+          </p>
+        </div>
+      </div>
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        최근 라운드: {funding.latestRound}
+      </p>
+      <div className="flex flex-wrap gap-1">
+        {funding.leadInvestors.map((inv) => (
+          <span
+            key={inv}
+            className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+          >
+            {inv}
+          </span>
+        ))}
+      </div>
+      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {funding.summary}
+      </p>
+      <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1">
+        {funding.sources.map((s, i) => (
+          <li key={s.url}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-blue-600 hover:underline dark:text-blue-400"
+              title={s.url}
+            >
+              출처 {i + 1}
+              {s.verified ? " ✓" : ""}
+              <span className="sr-only"> (새 창에서 열림)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function MarketPage() {
   const forecasts = [...marketForecasts].sort(
     (a, b) => a.targetYear - b.targetYear,
   );
+  const fundings = sortByValuation();
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
@@ -91,6 +166,22 @@ export default function MarketPage() {
           <ForecastCard key={f.id} forecast={f} />
         ))}
       </div>
+
+      {/* 경쟁사 투자 현황 — 자본이 어디에 쏠리는지(밸류에이션 큰 순). */}
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          경쟁사 투자 현황
+        </h2>
+        <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
+          주요 휴머노이드 기업의 누적 조달액·밸류에이션·주도 투자자를 모았습니다.
+          어느 진영에 자본과 전략 투자자가 쏠리는지 가늠하는 참고 자료입니다.
+        </p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          {fundings.map((f) => (
+            <FundingCard key={f.id} funding={f} />
+          ))}
+        </div>
+      </section>
 
       {/* 창업 리서치 동선 — 관련 자료로 이어가기. */}
       <nav aria-label="관련 자료" className="mt-10 border-t border-zinc-200 pt-6 dark:border-zinc-800">
