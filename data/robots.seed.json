@@ -28,11 +28,12 @@
     "height": 173,
     "weight": 57,
     "dof": 28,
-    "description": "Tesla가 개발 중인 범용 휴머노이드 로봇(Tesla Bot). 반복적이고 위험한 작업의 자동화를 목표로 한다.",
+    "description": "Tesla가 개발 중인 범용 휴머노이드 로봇(Tesla Bot). 반복적이고 위험한 작업의 자동화를 목표로 한다. 2026년 12월 산마테오 Humanoids Summit에서 3세대(Gen 3)를 시연했으며 관절 37개와 손 22자유도(이전 세대 대비 2배)의 정교한 손을 갖췄다. 2026년 3분기 프리몬트 공장에서 초기 양산을 시작해 주당 수백 대 수준으로 생산량을 늘렸으나 아직 외부 판매는 하지 않는다.",
     "images": ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg/960px-Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg"],
     "sources": [
       { "url": "https://www.tesla.com/optimus", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": true },
-      { "url": "https://en.wikipedia.org/wiki/Optimus_(robot)", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": true }
+      { "url": "https://en.wikipedia.org/wiki/Optimus_(robot)", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": true },
+      { "url": "https://finance.biggo.com/news/aadcef4c-a1c0-4a7e-8290-4a6fde5666ab", "fetchedAt": "2026-12-02T00:00:00.000Z", "verified": false }
     ]
   },
   {
@@ -573,6 +574,24 @@
     "sources": [
       { "url": "https://asiadaily.org/news/21431/", "fetchedAt": "2026-12-01T00:00:00.000Z", "verified": true },
       { "url": "https://www.koreajoongangdaily.com/business/at-ces-2026-a-humanoid-robot-showdown-between-korea-and-china/12238523", "fetchedAt": "2026-12-01T00:00:00.000Z", "verified": false }
+    ]
+  },
+  {
+    "id": "rainbow-rb-y1",
+    "name": "RB-Y1",
+    "manufacturer": "Rainbow Robotics",
+    "country": "South Korea",
+    "year": 2024,
+    "category": "research",
+    "status": "commercial",
+    "height": 140,
+    "weight": 131,
+    "dof": 24,
+    "description": "KAIST 휴보랩 스핀오프 레인보우로보틱스(2025년 3월 삼성전자가 최대주주로 인수)의 양팔 모바일 머니퓰레이터. 7자유도 양팔 2개와 6자유도 허리(상체 ±50cm 승강), 전방향 메카넘 휠 베이스로 총 24자유도이며 팔당 가반 3kg, 최고 1.5m/s로 이동한다. 한국 최초로 상용화된 양팔 모바일 머니퓰레이터로 약 US$80,000부터 판매되며, 1,270Wh 배터리로 3~4시간 가동한다. 삼성 휴머노이드 생태계와 직접 연결된 국내 핵심 개발 플랫폼으로 창업 경쟁·협력 분석에 중요하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://humanoidindex.org/robots/rb-y1", "fetchedAt": "2026-12-02T00:00:00.000Z", "verified": true },
+      { "url": "https://en.wikipedia.org/wiki/Rainbow_Robotics", "fetchedAt": "2026-12-02T00:00:00.000Z", "verified": true }
     ]
   }
 ]
