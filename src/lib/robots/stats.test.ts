@@ -6,6 +6,7 @@ import {
   statFilterHref,
   statQueryHref,
   commercialShare,
+  numericDistribution,
 } from "./stats";
 import { parseRobotFilters } from "./search";
 import type { Robot } from "./types";
@@ -120,6 +121,47 @@ describe("commercialShare", () => {
 
   it("빈 목록이면 0으로 떨어진다(0 나눗셈 방지)", () => {
     expect(commercialShare([])).toEqual({ commercial: 0, total: 0, pct: 0 });
+  });
+});
+
+describe("numericDistribution", () => {
+  it("최소·중앙값·최대와 개수를 구한다(홀수 개)", () => {
+    expect(numericDistribution([175, 150, 200])).toEqual({
+      count: 3,
+      min: 150,
+      median: 175,
+      max: 200,
+    });
+  });
+
+  it("짝수 개면 중앙값은 가운데 두 값의 평균(반올림)", () => {
+    expect(numericDistribution([10, 20, 30, 45])).toEqual({
+      count: 4,
+      min: 10,
+      median: 25, // (20+30)/2
+      max: 45,
+    });
+    expect(numericDistribution([10, 15])?.median).toBe(13); // round(12.5)
+  });
+
+  it("undefined·비유한수는 제외하고 집계한다", () => {
+    expect(numericDistribution([undefined, 100, Number.NaN, 50, Infinity])).toEqual({
+      count: 2,
+      min: 50,
+      median: 75,
+      max: 100,
+    });
+  });
+
+  it("유효한 값이 없으면 null", () => {
+    expect(numericDistribution([])).toBeNull();
+    expect(numericDistribution([undefined, Number.NaN])).toBeNull();
+  });
+
+  it("입력 배열을 변형하지 않는다(정렬 부작용 없음)", () => {
+    const input = [3, 1, 2];
+    numericDistribution(input);
+    expect(input).toEqual([3, 1, 2]);
   });
 });
 

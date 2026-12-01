@@ -39,6 +39,30 @@ export function maxCount(tallies: Tally[]): number {
   return tallies.reduce((m, t) => (t.count > m ? t.count : m), 0);
 }
 
+// 수치형 스펙(키·무게·자유도)의 분포 요약. 값이 있는 항목만 집계한다.
+// 창업자가 "현존 휴머노이드의 전형적 크기·복잡도"를 벤치마크하도록 돕는다.
+export type SpecDistribution = {
+  count: number; // 값이 존재하는 로봇 수
+  min: number;
+  median: number;
+  max: number;
+};
+
+// 선택적 수치 배열에서 최소/중앙값(짝수 개면 가운데 두 값 평균, 반올림)/최대를 구한다 (순수 함수).
+// 유효한 숫자가 하나도 없으면 null.
+export function numericDistribution(
+  values: Array<number | undefined>,
+): SpecDistribution | null {
+  const nums = values
+    .filter((v): v is number => typeof v === "number" && Number.isFinite(v))
+    .sort((a, b) => a - b);
+  if (nums.length === 0) return null;
+  const mid = Math.floor(nums.length / 2);
+  const median =
+    nums.length % 2 === 0 ? Math.round((nums[mid - 1] + nums[mid]) / 2) : nums[mid];
+  return { count: nums.length, min: nums[0], median, max: nums[nums.length - 1] };
+}
+
 // 집계 한 줄을 홈 카탈로그의 해당 필터로 연결하는 URL 을 만든다.
 // 홈(page.tsx)의 parseRobotFilters 가 읽는 쿼리키(country/category/status)와 1:1 로 맞춘다.
 // key 는 공백·특수문자가 있는 국가명(예: "United States")일 수 있어 인코딩한다.

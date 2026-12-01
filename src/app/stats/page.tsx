@@ -8,6 +8,7 @@ import {
   statFilterHref,
   statQueryHref,
   commercialShare,
+  numericDistribution,
   type Tally,
 } from "@/lib/robots/stats";
 import { StatBar } from "@/components/StatBar";
@@ -67,6 +68,13 @@ export default async function StatsPage() {
   const byDecade = tally(robots, (r) => decadeBucket(r.year));
   const share = commercialShare(robots);
 
+  // 수치형 스펙 분포(값이 있는 로봇만) — 제품 설계 시 현존 휴머노이드 벤치마크용.
+  const specStats = [
+    { label: "키", unit: "cm", dist: numericDistribution(robots.map((r) => r.height)) },
+    { label: "무게", unit: "kg", dist: numericDistribution(robots.map((r) => r.weight)) },
+    { label: "자유도", unit: "DoF", dist: numericDistribution(robots.map((r) => r.dof)) },
+  ].filter((s) => s.dist !== null);
+
   const decadeLabel = (key: string) => (key === "unknown" ? "미상" : key);
 
   return (
@@ -123,6 +131,47 @@ export default async function StatsPage() {
         />
         {/* 연대(decade)는 홈 카탈로그에 대응 필터가 없어 링크 없이 둔다. */}
         <StatSection title="연대별" tallies={byDecade} label={decadeLabel} />
+
+        {/* 사양 분포 — 값이 공개된 로봇 기준 최소·중앙값·최대. 제품 스펙 벤치마크용. */}
+        {specStats.length > 0 && (
+          <section>
+            <h2 className="mb-4 text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+              사양 분포
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {specStats.map(({ label, unit, dist }) => (
+                <div
+                  key={label}
+                  className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                >
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                      {label}
+                    </h3>
+                    <span className="text-xs text-zinc-400 dark:text-zinc-500">
+                      {dist!.count}종
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-sm tabular-nums text-zinc-900 dark:text-zinc-100">
+                    <span className="text-zinc-400 dark:text-zinc-500">최소 </span>
+                    {dist!.min}
+                    <span className="mx-1 text-zinc-300 dark:text-zinc-600">·</span>
+                    <span className="text-zinc-400 dark:text-zinc-500">중앙 </span>
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                      {dist!.median}
+                    </span>
+                    <span className="mx-1 text-zinc-300 dark:text-zinc-600">·</span>
+                    <span className="text-zinc-400 dark:text-zinc-500">최대 </span>
+                    {dist!.max}
+                    <span className="ml-1 text-xs text-zinc-400 dark:text-zinc-500">
+                      {unit}
+                    </span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );
