@@ -304,10 +304,10 @@
     "category": "general",
     "status": "commercial",
     "height": 173,
-    "description": "Figure AI의 3세대 범용 휴머노이드. 2025년 10월 공개됐으며 자체 AI(Helix) 구동·가정 사용·대량 생산을 설계 목표로 삼았다. 2026년 들어 출하를 확대했고(시간당 1대 생산 수준), 가정용 리스 요금은 월 약 US$600으로 알려졌다. 손바닥 카메라·지문형 촉각 센서 등 감지 능력을 2세대 대비 강화했다.",
+    "description": "Figure AI의 3세대 범용 휴머노이드. 2025년 10월 공개됐으며 자체 AI(Helix) 구동·가정 사용·대량 생산을 설계 목표로 삼았다. BotQ 공장에서 시간당 1대 수준으로 생산해 2026년 4월까지 350대 이상을 인도했고, 6월 말에는 사내 운용 로봇이 약 740대로 직원 수(600명)를 넘어섰다. 2026년 6월 BMW 스파르탄버그 공장 조립 라인에 Figure 03을 투입해 부품 시퀀싱 작업을 맡겼다(전작 Figure 02는 2025년 BMW 차량 3만여 대 생산에 기여). 가정용 리스 요금은 월 약 US$600으로 알려졌다. 손바닥 카메라·지문형 촉각 센서 등 감지 능력을 2세대 대비 강화했다.",
     "images": [],
     "sources": [
-      { "url": "https://en.wikipedia.org/wiki/Figure_AI", "fetchedAt": "2026-10-29T00:00:00.000Z", "verified": true },
+      { "url": "https://en.wikipedia.org/wiki/Figure_AI", "fetchedAt": "2026-12-03T00:00:00.000Z", "verified": true },
       { "url": "https://www.figure.ai/", "fetchedAt": "2026-10-29T00:00:00.000Z", "verified": false }
     ]
   },
@@ -592,6 +592,24 @@
     "sources": [
       { "url": "https://humanoidindex.org/robots/rb-y1", "fetchedAt": "2026-12-02T00:00:00.000Z", "verified": true },
       { "url": "https://en.wikipedia.org/wiki/Rainbow_Robotics", "fetchedAt": "2026-12-02T00:00:00.000Z", "verified": true }
+    ]
+  },
+  {
+    "id": "limx-oli",
+    "name": "Oli",
+    "manufacturer": "LimX Dynamics",
+    "country": "China",
+    "year": 2025,
+    "category": "general",
+    "status": "commercial",
+    "height": 165,
+    "weight": 55,
+    "dof": 31,
+    "description": "중국 선전 LimX Dynamics의 범용 이족 휴머노이드 개발 플랫폼. 2025년 7월 베이징 세계로봇대회에서 공개됐으며 자체 System 0 전신 제어 파운데이션 모델을 탑재했다. 31자유도·가반 3kg이고 Lite·EDU·Super 세 변형으로 판매되며 Lite 가격은 약 US$21,800로 알려졌다. 체화 AI(embodied AI) 연구·제조·상용을 겨냥한 중저가 경쟁 플랫폼으로, 저가 범용 휴머노이드 시장 분석에 유용하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://www.humanoidsdaily.com/companies/limx-dynamics", "fetchedAt": "2026-12-03T00:00:00.000Z", "verified": true },
+      { "url": "https://robotoverflow.com/en/robot-database/limx-cl-series/", "fetchedAt": "2026-12-03T00:00:00.000Z", "verified": false }
     ]
   }
 ]
