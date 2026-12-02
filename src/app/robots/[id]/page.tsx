@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, jsonLdString } from "@/lib/jsonld";
 import { relatedRobots } from "@/lib/robots/related";
 import { adjacentRobots } from "@/lib/robots/adjacent";
 import { pricingEntryFor } from "@/data/pricing";
+import { fundingForRobot } from "@/data/funding";
 import { countryWithFlag } from "@/lib/robots/country";
 import RobotCard from "@/components/RobotCard";
 import type { Robot } from "@/lib/robots/types";
@@ -70,6 +71,8 @@ export default async function RobotDetail({
   const hasUnverified = robot.sources.some((s) => !s.verified);
   // 가격·구매 가이드(/pricing)에 이 로봇이 있으면 가격 배지를 보여준다(창업 관점 가격 노출).
   const priced = pricingEntryFor(robot.id);
+  // 투자 현황(/market)에 이 로봇의 제조사가 있으면 밸류에이션 배지를 보여준다(경쟁사 자본 규모 노출).
+  const funding = fundingForRobot(robot.id);
   // 관련 로봇(같은 제조사 → 같은 용도)·순차 이웃(이전/다음)은 같은 목록에서 파생한다.
   // getAllRobots 는 react cache 로 메모이즈되고 이름순으로 정렬돼 있다.
   const all = await getAllRobots();
@@ -146,6 +149,16 @@ export default async function RobotDetail({
               className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:hover:bg-emerald-900"
             >
               💰 {priced.priceLabel}
+            </Link>
+          )}
+          {/* 밸류에이션 배지 — /market 투자 현황으로 연결한다(제조사 자본 규모). */}
+          {funding && (
+            <Link
+              href="/market#funding"
+              title="시장 전망·투자 현황"
+              className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700 transition-colors hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:hover:bg-sky-900"
+            >
+              💵 {funding.valuationLabel}
             </Link>
           )}
         </div>

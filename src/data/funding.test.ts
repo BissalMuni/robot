@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { companyFundings, sortByValuation } from "./funding";
+import { companyFundings, sortByValuation, fundingForRobot } from "./funding";
 
 // 카탈로그(seed + collected)의 로봇 id 집합. robotId 참조 무결성 검증용.
 function catalogIds(): Set<string> {
@@ -57,6 +57,17 @@ describe("funding 데이터 정합성", () => {
     for (const e of companyFundings) {
       if (e.robotId) expect(ids.has(e.robotId), `${e.id} → ${e.robotId}`).toBe(true);
     }
+  });
+});
+
+describe("fundingForRobot", () => {
+  it("robotId 로 투자 항목을 찾는다", () => {
+    expect(fundingForRobot("figure-03")?.id).toBe("figure-ai");
+    expect(fundingForRobot("neo")?.id).toBe("1x-technologies");
+  });
+
+  it("투자 정보가 없는 로봇 id 는 undefined", () => {
+    expect(fundingForRobot("does-not-exist")).toBeUndefined();
   });
 });
 

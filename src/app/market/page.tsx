@@ -168,7 +168,7 @@ export default function MarketPage() {
       </div>
 
       {/* 경쟁사 투자 현황 — 자본이 어디에 쏠리는지(밸류에이션 큰 순). */}
-      <section className="mt-12">
+      <section id="funding" className="mt-12 scroll-mt-20">
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
           경쟁사 투자 현황
         </h2>

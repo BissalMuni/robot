@@ -79,6 +79,11 @@ export const companyFundings: CompanyFunding[] = [
   },
 ];
 
+// 카탈로그 로봇 id 로 해당 기업의 투자 정보를 찾는다(상세 페이지의 밸류에이션 배지용). 없으면 undefined.
+export function fundingForRobot(robotId: string): CompanyFunding | undefined {
+  return companyFundings.find((e) => e.robotId === robotId);
+}
+
 // 밸류에이션(규모) 내림차순 정렬 (순수 함수). valuationUsdB 가 없으면 뒤로, 동점은 회사명으로 결정화.
 export function sortByValuation(
   entries: CompanyFunding[] = companyFundings,
