@@ -1,6 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { humanoidSpecs, statusLabel, type RobotStatus } from "@/data/compare";
+import {
+  humanoidSpecs,
+  statusLabel,
+  countryMeta,
+  type RobotStatus,
+  type RobotCountry,
+} from "@/data/compare";
 import { sortSpecs } from "@/lib/compare";
 import { pageMetadata } from "@/lib/seo";
 import { CompareTableView } from "@/components/CompareTableView";
@@ -23,9 +29,19 @@ const VIEWS = [
 export default async function ComparePage({
   searchParams,
 }: {
-  searchParams: Promise<{ view?: string; status?: string; sort?: string; q?: string }>;
+  searchParams: Promise<{
+    view?: string;
+    status?: string;
+    sort?: string;
+    q?: string;
+    country?: string;
+  }>;
 }) {
-  const { view = "table", status, sort = "status", q } = await searchParams;
+  const { view = "table", status, sort = "status", q, country } = await searchParams;
+
+  // 유효한 국가 코드만 필터로 인정한다(알 수 없는 값은 무시 — 동작 보존).
+  const activeCountry =
+    country && country in countryMeta ? (country as RobotCountry) : undefined;
 
   // 이름·제조사 검색
   const searched = q
@@ -39,7 +55,12 @@ export default async function ComparePage({
     : humanoidSpecs;
 
   // 상태 필터
-  const filtered = status ? searched.filter((s) => s.status === status) : searched;
+  const byStatus = status ? searched.filter((s) => s.status === status) : searched;
+
+  // 국가(지역) 필터 — 경쟁 구도를 지역별로 좁혀 보기 위함.
+  const filtered = activeCountry
+    ? byStatus.filter((s) => s.country === activeCountry)
+    : byStatus;
 
   // 정렬
   const sorted = sortSpecs(filtered, sort);
@@ -49,10 +70,32 @@ export default async function ComparePage({
     return acc;
   }, {});
 
-  // 상태 필터 링크 — q·sort·view 보존
+  // 국가별 개수(많은 순 → 코드순). 칩 노출·정렬용.
+  const countryCounts = humanoidSpecs.reduce<Record<string, number>>((acc, s) => {
+    acc[s.country] = (acc[s.country] ?? 0) + 1;
+    return acc;
+  }, {});
+  const countryKeys = (Object.keys(countryCounts) as RobotCountry[]).sort(
+    (a, b) => countryCounts[b] - countryCounts[a] || a.localeCompare(b),
+  );
+
+  // 상태 필터 링크 — q·sort·view·country 보존
   const buildStatusHref = (s?: string) => {
     const params = new URLSearchParams();
     if (s) params.set("status", s);
+    if (sort !== "status") params.set("sort", sort);
+    if (q) params.set("q", q);
+    if (view !== "table") params.set("view", view);
+    if (activeCountry) params.set("country", activeCountry);
+    const qs = params.toString();
+    return `/compare${qs ? `?${qs}` : ""}`;
+  };
+
+  // 국가 필터 링크 — q·sort·view·status 보존
+  const buildCountryHref = (c?: string) => {
+    const params = new URLSearchParams();
+    if (c) params.set("country", c);
+    if (status) params.set("status", status);
     if (sort !== "status") params.set("sort", sort);
     if (q) params.set("q", q);
     if (view !== "table") params.set("view", view);
@@ -108,6 +151,38 @@ export default async function ComparePage({
               }`}
             >
               {ko} <span className="ml-1 text-xs opacity-70">{counts[s] ?? 0}</span>
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* 국가(지역) 필터 — 경쟁 구도를 지역별로 비교. */}
+      <div className="mb-6 flex flex-wrap gap-2">
+        <Link
+          href={buildCountryHref()}
+          className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+            !activeCountry
+              ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100"
+              : "border-zinc-300 text-zinc-600 hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-300"
+          }`}
+        >
+          전체 지역
+        </Link>
+        {countryKeys.map((c) => {
+          const { flag, name } = countryMeta[c];
+          const active = activeCountry === c;
+          return (
+            <Link
+              key={c}
+              href={buildCountryHref(c)}
+              aria-pressed={active}
+              className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                active
+                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100"
+                  : "border-zinc-300 text-zinc-600 hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-300"
+              }`}
+            >
+              {flag} {name} <span className="ml-1 text-xs opacity-70">{countryCounts[c]}</span>
             </Link>
           );
         })}
