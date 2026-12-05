@@ -611,5 +611,23 @@
       { "url": "https://www.humanoidsdaily.com/companies/limx-dynamics", "fetchedAt": "2026-12-03T00:00:00.000Z", "verified": true },
       { "url": "https://robotoverflow.com/en/robot-database/limx-cl-series/", "fetchedAt": "2026-12-03T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "fourier-n1",
+    "name": "N1",
+    "manufacturer": "Fourier Intelligence",
+    "country": "China",
+    "year": 2025,
+    "category": "research",
+    "status": "commercial",
+    "height": 130,
+    "weight": 39,
+    "dof": 23,
+    "description": "상하이 Fourier Intelligence의 첫 오픈소스 휴머노이드(Nexus-01). 2025년 4월 공개됐으며 자재명세서(BOM)·구조 도면·조립 가이드·기본 소프트웨어·SDK(URDF·MuJoCo 모델 포함)를 모두 공개했다. 자체 FSA 2.0 액추에이터로 팔당 5자유도·다리당 6자유도·허리 1자유도 총 23자유도이며 최대 10.8km/h로 달린다. 가격은 비공개(문의)지만 오픈 하드웨어로 개발자·연구자·창업자가 직접 제작·개조할 수 있어, 저비용 자체 제작 전략을 검토하는 창업 관점에서 특히 중요한 참고 플랫폼이다.",
+    "images": [],
+    "sources": [
+      { "url": "https://skyteamlabs.com/robots/fourier-n1/", "fetchedAt": "2026-12-04T00:00:00.000Z", "verified": true },
+      { "url": "https://github.com/FFTAI/fourier-grx-N1", "fetchedAt": "2026-12-04T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
