@@ -206,6 +206,35 @@ describe("sortRobots", () => {
     ]);
   });
 
+  it("updated_desc 는 출처 최근 수집순, 출처 없음은 뒤로", () => {
+    const src = (d: string) => [{ url: "https://x.com", fetchedAt: d, verified: true }];
+    const freshItems: Robot[] = [
+      robot({ id: "old", name: "Old", sources: src("2024-01-01T00:00:00.000Z") }),
+      robot({ id: "new", name: "New", sources: src("2026-12-01T00:00:00.000Z") }),
+      robot({ id: "none", name: "None", sources: [] }), // 출처 없음
+    ];
+    expect(sortRobots(freshItems, "updated_desc").map((r) => r.id)).toEqual([
+      "new",
+      "old",
+      "none",
+    ]);
+  });
+
+  it("updated_desc 는 한 로봇의 여러 출처 중 가장 최근 시각을 쓴다", () => {
+    const multi: Robot[] = [
+      robot({
+        id: "multi",
+        name: "Multi",
+        sources: [
+          { url: "https://a.com", fetchedAt: "2024-01-01T00:00:00.000Z", verified: true },
+          { url: "https://b.com", fetchedAt: "2026-12-05T00:00:00.000Z", verified: false },
+        ],
+      }),
+      robot({ id: "mid", name: "Mid", sources: [{ url: "https://c.com", fetchedAt: "2025-06-01T00:00:00.000Z", verified: true }] }),
+    ];
+    expect(sortRobots(multi, "updated_desc").map((r) => r.id)).toEqual(["multi", "mid"]);
+  });
+
   it("parseRobotSort 는 새 스펙 정렬 키를 통과시킨다", () => {
     expect(parseRobotSort("dof_desc")).toBe("dof_desc");
     expect(parseRobotSort("height_desc")).toBe("height_desc");

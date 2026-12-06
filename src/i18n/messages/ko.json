@@ -46,7 +46,8 @@
     "year_desc": "최신 연도순",
     "year_asc": "오래된 연도순",
     "dof_desc": "자유도 높은순",
-    "height_desc": "키 큰순"
+    "height_desc": "키 큰순",
+    "updated_desc": "최근 업데이트순"
   },
   "category": {
     "general": "범용",

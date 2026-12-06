@@ -46,7 +46,8 @@
     "year_desc": "Newest",
     "year_asc": "Oldest",
     "dof_desc": "Most DoF",
-    "height_desc": "Tallest"
+    "height_desc": "Tallest",
+    "updated_desc": "Recently updated"
   },
   "category": {
     "general": "General purpose",

@@ -1,5 +1,6 @@
 import { RobotCategory, RobotStatus } from "./types";
 import type { Robot } from "./types";
+import { latestFetchedAt } from "./freshness";
 
 // 검색/필터 조건. 모두 선택적이며, 비어 있으면 해당 조건은 무시한다.
 export interface RobotFilters {
@@ -74,6 +75,7 @@ export const ROBOT_SORTS = [
   "year_asc",
   "dof_desc",
   "height_desc",
+  "updated_desc",
 ] as const;
 export type RobotSort = (typeof ROBOT_SORTS)[number];
 export const DEFAULT_ROBOT_SORT: RobotSort = "name_asc";
@@ -115,10 +117,22 @@ export function sortRobots(
     return desc ? vb - va : va - vb;
   };
 
+  // 출처 최근 수집 시각(latestFetchedAt) 비교. 값 없음은 항상 뒤로. desc 전용.
+  const byUpdated = (a: Robot, b: Robot) => {
+    const ta = latestFetchedAt(a)?.getTime() ?? null;
+    const tb = latestFetchedAt(b)?.getTime() ?? null;
+    if (ta === null && tb === null) return 0;
+    if (ta === null) return 1;
+    if (tb === null) return -1;
+    return tb - ta;
+  };
+
   const arr = [...robots];
   switch (sort) {
     case "name_desc":
       return arr.sort((a, b) => b.name.localeCompare(a.name));
+    case "updated_desc":
+      return arr.sort((a, b) => byUpdated(a, b) || byName(a, b));
     case "year_desc":
       return arr.sort((a, b) => byYear(a, b, true) || byName(a, b));
     case "year_asc":
