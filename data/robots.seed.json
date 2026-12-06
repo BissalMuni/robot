@@ -4,17 +4,18 @@
     "name": "Atlas",
     "manufacturer": "Boston Dynamics",
     "country": "United States",
-    "year": 2013,
-    "category": "research",
-    "status": "research",
-    "height": 150,
+    "year": 2024,
+    "category": "industrial",
+    "status": "commercial",
+    "height": 190,
     "weight": 89,
-    "dof": 28,
-    "description": "Boston Dynamics의 연구용 이족 보행 휴머노이드. 동적 균형과 전신 조작 능력을 시연하는 플랫폼이다.",
+    "dof": 56,
+    "description": "Boston Dynamics의 전동식(all-electric) 산업용 휴머노이드. 유압식 연구 플랫폼(2013)을 잇는 신형으로, 56개 회전 관절·2.3m 리치·반복 30kg(순간 55kg) 적재·3분 이내 핫스왑 4시간 배터리를 갖췄다. 보스턴 본사에서 양산을 시작했고 2026년 생산 물량 전량이 모회사 현대차그룹과 연구 파트너 구글 딥마인드에 배정됐다. 현대차 조지아 메타플랜트에 우선 투입되며, 현대차그룹은 연 3만 대 규모 로봇 공장(RMAC)을 짓고 있다. 현대차가 모회사라 한국 창업·공급망 관점에서 핵심 경쟁·협력 대상이다.",
     "images": ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/960px-Atlas_during_testing.jpg"],
     "sources": [
-      { "url": "https://bostondynamics.com/atlas/", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": true },
-      { "url": "https://en.wikipedia.org/wiki/Atlas_(robot)", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": true }
+      { "url": "https://bostondynamics.com/atlas/", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": true },
+      { "url": "https://newatlas.com/ai-humanoids/boston-dynamics-production-atlas-hyundai/", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": true },
+      { "url": "https://en.wikipedia.org/wiki/Atlas_(robot)", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": true }
     ]
   },
   {
@@ -628,6 +629,24 @@
     "sources": [
       { "url": "https://skyteamlabs.com/robots/fourier-n1/", "fetchedAt": "2026-12-04T00:00:00.000Z", "verified": true },
       { "url": "https://github.com/FFTAI/fourier-grx-N1", "fetchedAt": "2026-12-04T00:00:00.000Z", "verified": false }
+    ]
+  },
+  {
+    "id": "walker-s3",
+    "name": "Walker S3",
+    "manufacturer": "UBTECH Robotics",
+    "country": "China",
+    "year": 2026,
+    "category": "industrial",
+    "status": "commercial",
+    "height": 174,
+    "weight": 59.3,
+    "dof": 51,
+    "description": "UBTECH Robotics의 차세대 산업용 휴머노이드. 2026년 11월 29일 공개됐으며 전작 Walker S2 대비 약 14% 가벼워졌고 2,070 TOPS 온보드 연산(이전 세대의 5배)을 탑재했다. 51자유도에 332도 회전 허리, 최고 2m/s 보행, 최대 8시간 가동과 30초 배터리 스왑·모듈형 교체를 지원한다. 손은 22자유도, 가반 약 15kg으로 분류·핸들링·로딩/언로딩·품질검사 등 공장 작업을 겨냥한다.",
+    "images": [],
+    "sources": [
+      { "url": "https://interestingengineering.com/ai-robotics/ubtechs-walker-s3-humanoid", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": true },
+      { "url": "https://humanoid.guide/product/walker-s3/", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": false }
     ]
   }
 ]
