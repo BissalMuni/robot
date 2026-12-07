@@ -357,11 +357,12 @@
     "status": "concept",
     "height": 173,
     "weight": 70,
-    "description": "중국 전기차 기업 XPeng의 휴머노이드. 2025년 공개됐으며 XPeng 자사 EV 생산라인에 우선 투입되고 있다. 바이오닉 근육·촉각 센서를 내장한 소프트 스킨, 휴머노이드 최초를 표방하는 전고체 배터리를 내세운다. 소비자용 버전·공개 판매는 이후로 예고됐다(자유도는 세대·집계 방식에 따라 수치가 엇갈려 생략).",
+    "dof": 82,
+    "description": "중국 전기차 기업 XPeng의 휴머노이드. 2025년 공개됐으며 XPeng 자사 EV 생산라인에 우선 투입됐다. 전신 82자유도(손당 21자유도), 몸 표면 80% 이상을 덮는 1,500개 이상 촉각 센싱 포인트, 자체 Turing AI 칩 3개(최대 2,250 TOPS)로 온디바이스 피지컬 AI를 구동한다. 2026년 12월 소비자용 가격을 30만 위안(약 US$45,000) 이상으로 공개했고, 하드웨어 양산은 1월·정식 고객 출시는 2분기로 예고했다. 바이오닉 근육·소프트 스킨이 특징.",
     "images": [],
     "sources": [
       { "url": "https://qviro.com/blog/xpeng-launches-iron-advanced-humanoid-robot/", "fetchedAt": "2026-11-02T00:00:00.000Z", "verified": true },
-      { "url": "https://basic-tutorials.com/news/xpeng-iron-humanoid-robot-begins-mass-production/", "fetchedAt": "2026-11-02T00:00:00.000Z", "verified": false }
+      { "url": "https://electrek.co/2026/12/05/xpeng-puts-a-bullish-price-on-its-consumer-humanoid-robots/", "fetchedAt": "2026-12-06T00:00:00.000Z", "verified": true }
     ]
   },
   {

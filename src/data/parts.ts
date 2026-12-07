@@ -62,6 +62,13 @@ export const partCategories: PartCategory[] = [
         description: "자체 설계 준직접구동(QDD) 액추에이터. H1/G1 내장.",
         products: ["A1 Actuator", "B1 Hip Actuator"],
       },
+      {
+        name: "SPG",
+        country: "KR",
+        website: "https://www.spg.co.kr",
+        description: "한국기계연구원(KIMM)과 공동개발한 표준형 휴머노이드 액추에이터를 양산(국산 휴머노이드 'Kairos' 탑재). 손목·발목·무릎·손가락용을 북미 빅테크 3사에 샘플 공급 중이며 2027년 2분기 북미 첫 매출을 기대한다.",
+        products: ["표준형 휴머노이드 액추에이터", "관절용(손목·발목·무릎·손가락) 액추에이터"],
+      },
     ],
     purchaseSites: [
       { name: "로보티즈 e숍", url: "https://www.robotis.com/shop/", country: "KR", description: "다이나믹셀 공식 구매처" },
@@ -96,8 +103,8 @@ export const partCategories: PartCategory[] = [
         name: "SPG",
         country: "KR",
         website: "https://www.spg.co.kr",
-        description: "국내 기어드모터·감속기 제조사. 소형 로봇 관절 적용 가능.",
-        products: ["GM30 기어드모터", "감속기 SG 시리즈"],
+        description: "유성·하모닉(SH)·RV(SR) 정밀감속기를 모두 생산하는 국내 유일 기업. 휴머노이드용 감속기·액추에이터 양산에 진입해 피지컬 AI 시대 핵심 국산 공급사로 부상 중.",
+        products: ["유성감속기", "하모닉 감속기(SH)", "RV 감속기(SR)"],
       },
       {
         name: "Leaderdrive",
