@@ -649,5 +649,24 @@
       { "url": "https://interestingengineering.com/ai-robotics/ubtechs-walker-s3-humanoid", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": true },
       { "url": "https://humanoid.guide/product/walker-s3/", "fetchedAt": "2026-12-05T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "phantom-mk-2",
+    "name": "Phantom MK-2",
+    "manufacturer": "Foundation",
+    "country": "United States",
+    "year": 2026,
+    "category": "industrial",
+    "status": "research",
+    "height": 183,
+    "weight": 88,
+    "dof": 29,
+    "description": "샌프란시스코 Foundation(Foundation Future Industries)이 2026년 11월 공개한 2세대 중량물 작업 휴머노이드. 키 183cm, 무게 약 185~195파운드, 29자유도(손 24자유도)이며 커스텀 고토크 사이클로이드 액추에이터와 현장 교체형 모듈 관절을 쓴다. 보행 중 약 90kg(200파운드) 근접 운반이 가능하고 IP67 방수·방진에 4~6시간 가동·30분 급속충전을 지원한다. 중공업과 전장 물류·보급·정찰 등 방위 용도를 겨냥하며, 판매가 아닌 연간 리스 방식(초기 목표가 약 US$75,000/년, 장기 US$10,000 목표)으로 공급하고 2027년 양산 확대를 계획한다. 미 국방부로부터 약 US$24M 지원을 받았다. 스펙은 보도 기준이다.",
+    "images": [],
+    "sources": [
+      { "url": "https://robohorizon.com/en-us/magazine/2026/11/foundation-phantom-mk2-the-200-pound-lifting-humanoid/", "fetchedAt": "2026-12-11T00:00:00.000Z", "verified": true },
+      { "url": "https://humanoid.guide/product/phantom-mk-2/", "fetchedAt": "2026-12-11T00:00:00.000Z", "verified": false },
+      { "url": "https://biped.news/article/foundation-phantom-pentagon-ukraine-2026", "fetchedAt": "2026-12-11T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
