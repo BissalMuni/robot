@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { NAV_ITEMS } from "./navigation";
+import { NAV_ITEMS, isNavItemActive } from "./navigation";
 import en from "@/i18n/messages/en.json";
 import ko from "@/i18n/messages/ko.json";
 
@@ -34,6 +34,26 @@ describe("NAV_ITEMS", () => {
       expect(en.nav, `en.nav.${key}`).toHaveProperty(key);
       expect(ko.nav, `ko.nav.${key}`).toHaveProperty(key);
     }
+  });
+});
+
+describe("isNavItemActive", () => {
+  it("경로가 정확히 일치하면 활성이다", () => {
+    expect(isNavItemActive("/parts", "/parts")).toBe(true);
+  });
+
+  it("하위 경로에서도 부모 nav 가 활성이다", () => {
+    expect(isNavItemActive("/parts/actuators", "/parts")).toBe(true);
+    expect(isNavItemActive("/business/korea/channels", "/business")).toBe(true);
+  });
+
+  it("접두사만 같고 경계가 다르면 활성이 아니다", () => {
+    // "/partsroom" 은 "/parts" 의 하위 경로가 아니다
+    expect(isNavItemActive("/partsroom", "/parts")).toBe(false);
+  });
+
+  it("다른 섹션이면 활성이 아니다", () => {
+    expect(isNavItemActive("/market", "/parts")).toBe(false);
   });
 });
 

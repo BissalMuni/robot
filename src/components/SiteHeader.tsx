@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { NAV_ITEMS } from "@/lib/navigation";
+import { NAV_ITEMS, isNavItemActive } from "@/lib/navigation";
 
 // 모든 페이지에서 다른 섹션으로 바로 이동할 수 있는 전역 sticky 헤더.
 // 압축된 한 줄 레이아웃 + 가로 스크롤 네비로 모바일에서도 공간을 아낀다.
@@ -28,7 +28,7 @@ export default function SiteHeader() {
         >
           <div className="flex min-w-max items-center gap-1.5">
             {NAV_ITEMS.map(({ href, key }) => {
-              const active = pathname === href;
+              const active = isNavItemActive(pathname, href);
               return (
                 <Link
                   key={href}

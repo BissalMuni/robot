@@ -28,3 +28,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/compare", key: "compare", priority: 0.6 },
   { href: "/stats", key: "stats", priority: 0.5 },
 ] as const;
+
+/**
+ * 현재 경로가 주어진 nav 항목에 속하는지 판단한다.
+ * 정확히 일치하거나(`/parts`) 그 하위 경로(`/parts/actuators`)이면 활성으로 본다.
+ * 헤더의 활성 하이라이트가 섹션 상세 페이지에서도 유지되도록 하는 것이 목적.
+ */
+export function isNavItemActive(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
