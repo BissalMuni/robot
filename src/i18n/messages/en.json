@@ -34,6 +34,7 @@
     "country": "Country",
     "category": "Category",
     "status": "Status",
+    "decade": "Decade",
     "sort": "Sort",
     "clear": "Clear filters",
     "all": "All",

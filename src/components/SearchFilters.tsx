@@ -26,7 +26,13 @@ const STATUSES = ["research", "commercial", "concept"] as const;
 const QUERY_DEBOUNCE_MS = 300;
 
 // 검색/필터 UI. URL 쿼리스트링을 갱신해 서버 컴포넌트 목록을 재렌더한다.
-export default function SearchFilters({ countries }: { countries: string[] }) {
+export default function SearchFilters({
+  countries,
+  decades,
+}: {
+  countries: string[];
+  decades: string[];
+}) {
   const t = useTranslations();
   const router = useRouter();
   const pathname = usePathname();
@@ -89,6 +95,7 @@ export default function SearchFilters({ countries }: { countries: string[] }) {
     country: searchParams.get("country") ?? undefined,
     category: searchParams.get("category") ?? undefined,
     status: searchParams.get("status") ?? undefined,
+    decade: searchParams.get("decade") ?? undefined,
     sort: searchParams.get("sort") ?? undefined,
   });
 
@@ -150,6 +157,22 @@ export default function SearchFilters({ countries }: { countries: string[] }) {
           </option>
         ))}
       </select>
+
+      {decades.length > 0 && (
+        <select
+          value={searchParams.get("decade") ?? ""}
+          onChange={(e) => setParam("decade", e.target.value)}
+          className={selectClass}
+          aria-label={t("search.decade")}
+        >
+          <option value="">{`${t("search.decade")}: ${t("search.all")}`}</option>
+          {decades.map((d) => (
+            <option key={d} value={d}>
+              {d}
+            </option>
+          ))}
+        </select>
+      )}
 
       <select
         value={searchParams.get("sort") ?? DEFAULT_ROBOT_SORT}

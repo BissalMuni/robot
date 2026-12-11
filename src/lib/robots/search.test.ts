@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   searchRobots,
   availableCountries,
+  availableDecades,
   parseRobotFilters,
   parseRobotSort,
   sortRobots,
@@ -83,6 +84,17 @@ describe("searchRobots", () => {
   it("일치 항목이 없으면 빈 배열", () => {
     expect(searchRobots(data, { query: "zzz" })).toEqual([]);
   });
+
+  it("연대(decade) 필터를 적용한다", () => {
+    const withYears: Robot[] = [
+      robot({ id: "a", name: "A", year: 2019 }),
+      robot({ id: "b", name: "B", year: 2024 }),
+      robot({ id: "c", name: "C", year: 2026 }),
+      robot({ id: "d", name: "D" }), // 연도 없음 → 어떤 연대에도 걸리지 않음
+    ];
+    expect(searchRobots(withYears, { decade: "2020s" }).map((r) => r.id)).toEqual(["b", "c"]);
+    expect(searchRobots(withYears, { decade: "2010s" }).map((r) => r.id)).toEqual(["a"]);
+  });
 });
 
 describe("parseRobotFilters", () => {
@@ -119,6 +131,13 @@ describe("parseRobotFilters", () => {
     // ?category=foo 같은 잘못된 입력은 무시되어 전체가 반환된다.
     const f = parseRobotFilters({ category: "foo" });
     expect(searchRobots(data, f)).toHaveLength(3);
+  });
+
+  it("유효한 decade 는 통과시키고, 형식이 틀리면 무시한다", () => {
+    expect(parseRobotFilters({ decade: "2020s" }).decade).toBe("2020s");
+    expect(parseRobotFilters({ decade: "2023s" }).decade).toBeUndefined(); // 10년 단위 아님
+    expect(parseRobotFilters({ decade: "unknown" }).decade).toBeUndefined();
+    expect(parseRobotFilters({ decade: "foo" }).decade).toBeUndefined();
   });
 });
 
@@ -246,11 +265,13 @@ describe("hasActiveFilters", () => {
     expect(hasActiveFilters({})).toBe(false);
   });
 
-  it("검색어/국가/용도/상태 중 하나라도 있으면 true", () => {
+  it("검색어/국가/용도/상태/연대 중 하나라도 있으면 true", () => {
     expect(hasActiveFilters({ q: "atlas" })).toBe(true);
     expect(hasActiveFilters({ country: "Japan" })).toBe(true);
     expect(hasActiveFilters({ category: "service" })).toBe(true);
     expect(hasActiveFilters({ status: "commercial" })).toBe(true);
+    expect(hasActiveFilters({ decade: "2020s" })).toBe(true);
+    expect(hasActiveFilters({ decade: "2023s" })).toBe(false); // 형식 틀림 → 무시
   });
 
   it("비기본 정렬이면 true, 기본 정렬이면 false", () => {
@@ -272,5 +293,17 @@ describe("hasActiveFilters", () => {
 describe("availableCountries", () => {
   it("중복을 제거하고 정렬한다", () => {
     expect(availableCountries(data)).toEqual(["Japan", "United States"]);
+  });
+});
+
+describe("availableDecades", () => {
+  it("존재하는 연대만 최신순으로, 연도 미상은 제외한다", () => {
+    const d: Robot[] = [
+      robot({ id: "1", name: "A", year: 2019 }),
+      robot({ id: "2", name: "B", year: 2024 }),
+      robot({ id: "3", name: "C", year: 2026 }),
+      robot({ id: "4", name: "D" }), // 연도 없음 → 제외
+    ];
+    expect(availableDecades(d)).toEqual(["2020s", "2010s"]);
   });
 });

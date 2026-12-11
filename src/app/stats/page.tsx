@@ -129,8 +129,14 @@ export default async function StatsPage() {
           label={(k) => t(`status.${k}`)}
           href={(k) => statFilterHref("status", k)}
         />
-        {/* 연대(decade)는 홈 카탈로그에 대응 필터가 없어 링크 없이 둔다. */}
-        <StatSection title="연대별" tallies={byDecade} label={decadeLabel} />
+        {/* 연대(decade)별 — 홈 카탈로그의 ?decade= 필터로 연결한다.
+            단, 연도 미상("unknown")은 대응 필터 값이 없어 링크를 걸지 않는다. */}
+        <StatSection
+          title="연대별"
+          tallies={byDecade}
+          label={decadeLabel}
+          href={(k) => (k === "unknown" ? "" : statFilterHref("decade", k))}
+        />
 
         {/* 사양 분포 — 값이 공개된 로봇 기준 최소·중앙값·최대. 제품 스펙 벤치마크용. */}
         {specStats.length > 0 && (

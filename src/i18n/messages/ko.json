@@ -34,6 +34,7 @@
     "country": "국가",
     "category": "용도",
     "status": "상태",
+    "decade": "연대",
     "sort": "정렬",
     "clear": "필터 초기화",
     "all": "전체",

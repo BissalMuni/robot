@@ -67,7 +67,7 @@ export function numericDistribution(
 // 홈(page.tsx)의 parseRobotFilters 가 읽는 쿼리키(country/category/status)와 1:1 로 맞춘다.
 // key 는 공백·특수문자가 있는 국가명(예: "United States")일 수 있어 인코딩한다.
 export function statFilterHref(
-  param: "country" | "category" | "status",
+  param: "country" | "category" | "status" | "decade",
   key: string,
 ): string {
   return `/?${param}=${encodeURIComponent(key)}`;

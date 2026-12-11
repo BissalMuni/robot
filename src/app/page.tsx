@@ -6,6 +6,7 @@ import SearchFilters from "@/components/SearchFilters";
 import { getAllRobots } from "@/lib/robots/store";
 import {
   availableCountries,
+  availableDecades,
   parseRobotFilters,
   parseRobotSort,
   searchRobots,
@@ -42,6 +43,7 @@ export default async function Home({
     country?: string;
     category?: string;
     status?: string;
+    decade?: string;
     sort?: string;
   }>;
 }) {
@@ -85,7 +87,10 @@ export default async function Home({
       </header>
 
       <section className="mb-6 flex flex-col gap-3">
-        <SearchFilters countries={availableCountries(all)} />
+        <SearchFilters
+          countries={availableCountries(all)}
+          decades={availableDecades(all)}
+        />
         <p
           role="status"
           aria-live="polite"

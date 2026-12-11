@@ -1,6 +1,7 @@
 import { RobotCategory, RobotStatus } from "./types";
 import type { Robot } from "./types";
 import { latestFetchedAt } from "./freshness";
+import { decadeBucket } from "./stats";
 
 // 검색/필터 조건. 모두 선택적이며, 비어 있으면 해당 조건은 무시한다.
 export interface RobotFilters {
@@ -8,7 +9,12 @@ export interface RobotFilters {
   country?: string;
   category?: RobotCategory;
   status?: RobotStatus;
+  decade?: string; // 출시 연대 버킷(예: "2020s"). decadeBucket() 형식과 동일.
 }
+
+// 유효한 연대 버킷 형식인지 검사한다(예: "2020s"). 10년 단위라 항상 "0s"로 끝난다.
+// "unknown"(연도 없음)은 필터 대상이 아니므로 제외한다.
+const isDecadeKey = (v: string): boolean => /^\d{3}0s$/.test(v);
 
 // URL 쿼리처럼 신뢰할 수 없는 문자열 입력을 안전하게 RobotFilters 로 정규화한다.
 // category/status 는 zod enum 으로 검증해, 유효하지 않은 값은 조용히 무시한다
@@ -18,16 +24,19 @@ export function parseRobotFilters(raw: {
   country?: string;
   category?: string;
   status?: string;
+  decade?: string;
 }): RobotFilters {
   const category = RobotCategory.safeParse(raw.category);
   const status = RobotStatus.safeParse(raw.status);
   const query = raw.q?.trim();
   const country = raw.country?.trim();
+  const decade = raw.decade?.trim();
   return {
     query: query || undefined,
     country: country || undefined,
     category: category.success ? category.data : undefined,
     status: status.success ? status.data : undefined,
+    decade: decade && isDecadeKey(decade) ? decade : undefined,
   };
 }
 
@@ -38,11 +47,15 @@ export function hasActiveFilters(raw: {
   country?: string;
   category?: string;
   status?: string;
+  decade?: string;
   sort?: string;
 }): boolean {
   const f = parseRobotFilters(raw);
   const sortActive = parseRobotSort(raw.sort) !== DEFAULT_ROBOT_SORT;
-  return Boolean(f.query || f.country || f.category || f.status) || sortActive;
+  return (
+    Boolean(f.query || f.country || f.category || f.status || f.decade) ||
+    sortActive
+  );
 }
 
 // 로봇 목록에 검색/필터를 적용한다 (순수 함수).
@@ -62,6 +75,8 @@ export function searchRobots(robots: Robot[], filters: RobotFilters): Robot[] {
     if (filters.country && robot.country !== filters.country) return false;
     if (filters.category && robot.category !== filters.category) return false;
     if (filters.status && robot.status !== filters.status) return false;
+    if (filters.decade && decadeBucket(robot.year) !== filters.decade)
+      return false;
     return true;
   });
 }
@@ -152,4 +167,15 @@ export function availableCountries(robots: Robot[]): string[] {
   return [...new Set(robots.map((r) => r.country))].sort((a, b) =>
     a.localeCompare(b),
   );
+}
+
+// 필터 UI 옵션 생성: 데이터에 실제로 존재하는 출시 연대 목록(최신순).
+// 연도가 없는 로봇("unknown")은 필터 선택지에서 제외한다.
+export function availableDecades(robots: Robot[]): string[] {
+  const set = new Set<string>();
+  for (const r of robots) {
+    const bucket = decadeBucket(r.year);
+    if (bucket !== "unknown") set.add(bucket);
+  }
+  return [...set].sort((a, b) => b.localeCompare(a));
 }
