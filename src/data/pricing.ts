@@ -93,11 +93,11 @@ export const pricingEntries: PricingEntry[] = [
     country: "Norway",
     priceLabel: "US$20,000 또는 월 US$499(구독)",
     basis: "subscription",
-    availability: "사전예약(2026 배송 예정)",
-    note: "2025년 10월 가정용 모델 사전예약 개시. 현재 다수 작업은 원격조작(텔레오퍼레이션) 보조가 필요.",
+    availability: "예약 완판·미국부터 배송(해외 2027)",
+    note: "2025년 10월 28일 사전예약 개시, 첫 5일간 1만+ 예약. 공식 페이지는 '2026 미국 배송 시작' 유지하나 2026년 11월 말 기준 검증된 고객 인도는 아직 없음. 다수 작업은 원격조작('Expert Mode') 보조가 필요.",
     sources: [
-      { url: "https://en.wikipedia.org/wiki/1X_Technologies", fetchedAt: "2026-10-29T00:00:00.000Z", verified: true },
-      { url: "https://www.engadget.com/ai/1x-neo-is-a-20000-home-robot-that-will-learn-chores-via-teleoperation-040252200.html", fetchedAt: "2026-10-29T00:00:00.000Z", verified: false },
+      { url: "https://en.wikipedia.org/wiki/1X_Technologies", fetchedAt: "2026-12-12T00:00:00.000Z", verified: true },
+      { url: "https://blog.robozaps.com/b/1x-neo-review", fetchedAt: "2026-12-12T00:00:00.000Z", verified: false },
     ],
   },
   {
@@ -189,6 +189,21 @@ export const pricingEntries: PricingEntry[] = [
     note: "고성능 풀사이즈 모델. 공식 스토어에 가격 표기는 있으나 직접 온라인 구매가 아닌 영업 문의 방식.",
     sources: [
       { url: "https://shop.unitree.com/products/unitree-h1", fetchedAt: "2026-10-29T00:00:00.000Z", verified: true },
+    ],
+  },
+  {
+    id: "phantom-mk-2",
+    robotId: "phantom-mk-2",
+    model: "Foundation Phantom MK-2",
+    maker: "Foundation",
+    country: "United States",
+    priceLabel: "약 US$75,000/년(리스, 장기 목표 US$10,000)",
+    basis: "lease",
+    availability: "파일럿·리스(2027 양산 확대 예정)",
+    note: "판매가 아닌 연간 리스만 제공하는 중량물·방위용 휴머노이드. 보행 중 ~90kg 운반, IP67. 미 국방부 ~US$24M 지원. 일시불 구매가는 미공개(리스 전용).",
+    sources: [
+      { url: "https://robohorizon.com/en-us/magazine/2026/11/foundation-phantom-mk2-the-200-pound-lifting-humanoid/", fetchedAt: "2026-12-12T00:00:00.000Z", verified: true },
+      { url: "https://humanoid.guide/product/phantom-mk-2/", fetchedAt: "2026-12-12T00:00:00.000Z", verified: false },
     ],
   },
 ];

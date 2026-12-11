@@ -216,15 +216,15 @@
     "country": "Norway",
     "year": 2024,
     "category": "service",
-    "status": "concept",
+    "status": "commercial",
     "height": 165,
     "weight": 30,
     "dof": 22,
-    "description": "가정용 작업을 목표로 한 경량 휴머노이드. 안전한 인간 상호작용을 위해 텐던 구동을 채택했다. 2025년 10월 가정용 모델 사전예약을 시작했고, 가격은 조기 구매 US$20,000 또는 월 구독 US$499(2026년 배송 예정)으로 공개됐다.",
+    "description": "가정용 작업을 목표로 한 경량 휴머노이드. 안전한 인간 상호작용을 위해 텐던 구동을 채택했다(키 165cm·무게 30kg). 2025년 10월 28일 가정용 모델 사전예약을 시작했고 가격은 조기 구매 US$20,000 또는 월 구독 US$499이며, 출시 첫 5일간 1만 대 이상 예약이 몰렸다. 미국부터 배송(해외는 2027년 예정)하며 공식 주문 페이지는 '2026년 미국 배송 시작'을 유지하지만 2026년 11월 말 기준 검증된 고객 인도는 아직 없다. 온보드 1.6억 파라미터 모델 'Redwood'로 내비게이션·기초 작업의 부분 자율을 지원하나, 복잡한 가사는 여전히 사람이 원격조종하는 'Expert Mode'에 의존한다. 가정용 구독형 판매 모델이라 창업 관점에서 소비자 유통·가격 전략의 핵심 비교 사례.",
     "images": [],
     "sources": [
-      { "url": "https://www.1x.tech/", "fetchedAt": "2026-05-22T00:00:00.000Z", "verified": false },
-      { "url": "https://en.wikipedia.org/wiki/1X_Technologies", "fetchedAt": "2026-10-29T00:00:00.000Z", "verified": true }
+      { "url": "https://en.wikipedia.org/wiki/1X_Technologies", "fetchedAt": "2026-12-12T00:00:00.000Z", "verified": true },
+      { "url": "https://blog.robozaps.com/b/1x-neo-review", "fetchedAt": "2026-12-12T00:00:00.000Z", "verified": false }
     ]
   },
   {
