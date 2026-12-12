@@ -668,5 +668,24 @@
       { "url": "https://humanoid.guide/product/phantom-mk-2/", "fetchedAt": "2026-12-11T00:00:00.000Z", "verified": false },
       { "url": "https://biped.news/article/foundation-phantom-pentagon-ukraine-2026", "fetchedAt": "2026-12-11T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "robot-era-l7",
+    "name": "L7",
+    "manufacturer": "Robot Era",
+    "country": "China",
+    "year": 2025,
+    "category": "logistics",
+    "status": "commercial",
+    "height": 171,
+    "weight": 65,
+    "dof": 55,
+    "description": "로봇에라(Robot Era, 베이징 싱둥 스다이 테크놀로지)의 2025년 공개 풀사이즈 이족 플래그십. 키 171cm·무게 65kg·55자유도이며 12자유도 완전 직접구동(direct-drive) 정교한 손을 탑재한다. 양팔 합산 가반 약 20kg, 최고 4m/s(14.4km/h) 달리기로 대형 동적 동작과 미세 조작을 결합한다. 2025년 12월 지리캐피털(Geely Capital) 주도로 약 US$140M(RMB 10억) 시리즈 A+를 유치했다. 물류 분야(중국우정·SF익스프레스 등) 센터 배치가 보도되나 세부 물량은 미검증. 중국발 저가·물류 특화 경쟁 모델로 창업 관점에서 가격·유통 비교에 유용하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://www.originofbots.com/robot/m7-robot-era", "fetchedAt": "2026-12-13T00:00:00.000Z", "verified": true },
+      { "url": "https://www.originofbots.com/robot/star1-by-robot-era-china-details-specifications-rating", "fetchedAt": "2026-12-13T00:00:00.000Z", "verified": true },
+      { "url": "https://blog.robozaps.com/b/best-humanoid-robots", "fetchedAt": "2026-12-13T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
