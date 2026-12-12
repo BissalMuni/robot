@@ -1,8 +1,18 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { marketForecasts, type MarketForecast } from "@/data/market";
-import { sortByValuation, type CompanyFunding } from "@/data/funding";
+import {
+  sortByValuation,
+  fundingSummary,
+  type CompanyFunding,
+} from "@/data/funding";
 import { countryWithFlag } from "@/lib/robots/country";
+
+// 밸류에이션 요약값(USD B) 표기 — 1조 단위면 T로 압축.
+function fmtUsdB(v: number): string {
+  if (v >= 1000) return `US$${(v / 1000).toLocaleString("en-US", { maximumFractionDigits: 2 })}T`;
+  return `US$${v.toLocaleString("en-US", { maximumFractionDigits: 1 })}B`;
+}
 
 // 창업 리서치 동선: 시장 전망 → 가격 → 공급사 → 통계로 이어지는 관련 페이지.
 const RELATED = [
@@ -145,6 +155,7 @@ export default function MarketPage() {
     (a, b) => a.targetYear - b.targetYear,
   );
   const fundings = sortByValuation();
+  const summary = fundingSummary();
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
@@ -176,6 +187,52 @@ export default function MarketPage() {
           주요 휴머노이드 기업의 누적 조달액·밸류에이션·주도 투자자를 모았습니다.
           어느 진영에 자본과 전략 투자자가 쏠리는지 가늠하는 참고 자료입니다.
         </p>
+
+        {/* 자본 집중도 요약 — 추적 기업 수·합산 밸류에이션·국가별 분포를 한눈에. */}
+        {summary.companyCount > 0 && (
+          <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <dl className="flex flex-wrap gap-x-8 gap-y-3">
+              <div>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">추적 기업</dt>
+                <dd className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                  {summary.companyCount}곳
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">
+                  합산 밸류에이션
+                  <span className="ml-1 text-zinc-400 dark:text-zinc-500">
+                    (공개 {summary.valuationKnownCount}곳)
+                  </span>
+                </dt>
+                <dd className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
+                  {fmtUsdB(summary.totalValuationUsdB)}
+                </dd>
+              </div>
+            </dl>
+            {/* 국가별 집중 — 밸류 합 큰 순. */}
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {summary.byCountry.map((c) => (
+                <li
+                  key={c.country}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                >
+                  <span>{countryWithFlag(c.country)}</span>
+                  <span className="text-zinc-400 dark:text-zinc-500">·</span>
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                    {c.companyCount}곳
+                  </span>
+                  {c.valuationUsdB > 0 && (
+                    <span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
+                      {fmtUsdB(c.valuationUsdB)}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {fundings.map((f) => (
             <FundingCard key={f.id} funding={f} />

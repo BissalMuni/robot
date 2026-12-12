@@ -95,3 +95,58 @@ export function sortByValuation(
     return a.company.localeCompare(b.company);
   });
 }
+
+// 국가별 자본 집중 한 줄.
+export type FundingCountryStat = {
+  country: string;
+  companyCount: number;
+  valuationUsdB: number; // 해당 국가에서 valuationUsdB 가 공개된 기업들의 합(없으면 0)
+};
+
+// 추적 중인 경쟁사 투자의 집계 요약 (순수 함수).
+// 창업자가 "추적 기업 수·합산 밸류에이션·어느 국가에 자본이 쏠리는가"를 한눈에 보도록 돕는다.
+export type FundingSummary = {
+  companyCount: number;
+  // valuationUsdB 가 공개된 기업들의 합(단위: USD B). 공개 밸류가 없으면 0.
+  totalValuationUsdB: number;
+  valuationKnownCount: number; // 합산에 포함된(밸류 공개) 기업 수
+  byCountry: FundingCountryStat[]; // 밸류 합 내림차순 → 기업 수 → 국가명
+};
+
+export function fundingSummary(
+  entries: CompanyFunding[] = companyFundings,
+): FundingSummary {
+  const map = new Map<string, FundingCountryStat>();
+  let totalValuationUsdB = 0;
+  let valuationKnownCount = 0;
+
+  for (const e of entries) {
+    const v = e.valuationUsdB ?? 0;
+    if (e.valuationUsdB !== undefined) {
+      totalValuationUsdB += e.valuationUsdB;
+      valuationKnownCount += 1;
+    }
+    const stat = map.get(e.country) ?? {
+      country: e.country,
+      companyCount: 0,
+      valuationUsdB: 0,
+    };
+    stat.companyCount += 1;
+    stat.valuationUsdB += v;
+    map.set(e.country, stat);
+  }
+
+  const byCountry = [...map.values()].sort(
+    (a, b) =>
+      b.valuationUsdB - a.valuationUsdB ||
+      b.companyCount - a.companyCount ||
+      a.country.localeCompare(b.country),
+  );
+
+  return {
+    companyCount: entries.length,
+    totalValuationUsdB,
+    valuationKnownCount,
+    byCountry,
+  };
+}

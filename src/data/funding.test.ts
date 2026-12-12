@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { companyFundings, sortByValuation, fundingForRobot } from "./funding";
+import {
+  companyFundings,
+  sortByValuation,
+  fundingForRobot,
+  fundingSummary,
+  type CompanyFunding,
+} from "./funding";
 
 // 카탈로그(seed + collected)의 로봇 id 집합. robotId 참조 무결성 검증용.
 function catalogIds(): Set<string> {
@@ -91,5 +97,50 @@ describe("sortByValuation", () => {
     ];
     const order = sortByValuation(input).map((e) => e.company);
     expect(order).toEqual(["Alpha", "Beta", "Zeta"]);
+  });
+});
+
+describe("fundingSummary", () => {
+  const base = companyFundings[0];
+  const mk = (p: Partial<CompanyFunding> & Pick<CompanyFunding, "id">) =>
+    ({ ...base, company: p.id, ...p }) as CompanyFunding;
+
+  it("기업 수·합산 밸류·공개 수를 집계하고, 밸류 없는 항목은 합산에서 제외한다", () => {
+    const input = [
+      mk({ id: "a", country: "United States", valuationUsdB: 10 }),
+      mk({ id: "b", country: "United States", valuationUsdB: 5 }),
+      mk({ id: "c", country: "China", valuationUsdB: undefined }),
+    ];
+    const s = fundingSummary(input);
+    expect(s.companyCount).toBe(3);
+    expect(s.valuationKnownCount).toBe(2);
+    expect(s.totalValuationUsdB).toBe(15);
+  });
+
+  it("국가별로 집계하고 밸류 합 내림차순으로 정렬한다", () => {
+    const input = [
+      mk({ id: "a", country: "United States", valuationUsdB: 10 }),
+      mk({ id: "b", country: "United States", valuationUsdB: 5 }),
+      mk({ id: "c", country: "China", valuationUsdB: 20 }),
+    ];
+    const s = fundingSummary(input);
+    expect(s.byCountry.map((c) => c.country)).toEqual(["China", "United States"]);
+    const us = s.byCountry.find((c) => c.country === "United States")!;
+    expect(us.companyCount).toBe(2);
+    expect(us.valuationUsdB).toBe(15);
+  });
+
+  it("빈 입력은 0 집계를 반환한다", () => {
+    const s = fundingSummary([]);
+    expect(s.companyCount).toBe(0);
+    expect(s.totalValuationUsdB).toBe(0);
+    expect(s.byCountry).toEqual([]);
+  });
+
+  it("실제 데이터의 기업 수 합계는 전체와 일치한다(정합성)", () => {
+    const s = fundingSummary();
+    const perCountry = s.byCountry.reduce((n, c) => n + c.companyCount, 0);
+    expect(perCountry).toBe(companyFundings.length);
+    expect(s.companyCount).toBe(companyFundings.length);
   });
 });
