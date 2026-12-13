@@ -71,6 +71,7 @@
     "height": "Height",
     "weight": "Weight",
     "dof": "Degrees of freedom",
+    "median": "median",
     "specs": "Specifications",
     "description": "Description",
     "gallery": "Gallery",

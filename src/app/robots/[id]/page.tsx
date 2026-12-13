@@ -11,8 +11,10 @@ import { adjacentRobots } from "@/lib/robots/adjacent";
 import { pricingEntryFor } from "@/data/pricing";
 import { fundingForRobot } from "@/data/funding";
 import { countryWithFlag } from "@/lib/robots/country";
+import { specBenchmark, type SpecField } from "@/lib/robots/benchmark";
 import RobotCard from "@/components/RobotCard";
 import type { Robot } from "@/lib/robots/types";
+import type { ReactNode } from "react";
 
 // sitemap.ts·layout.ts 와 동일한 사이트 출처.
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
@@ -48,13 +50,69 @@ export async function generateMetadata({
 }
 
 // 사양 한 줄을 표시한다. 값이 없으면 렌더하지 않는다.
-function SpecRow({ label, value }: { label: string; value?: string | number }) {
+// hint 가 있으면 값 아래에 보조 설명(예: 카탈로그 중앙값 대비)을 작게 덧붙인다.
+function SpecRow({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value?: string | number;
+  hint?: ReactNode;
+}) {
   if (value === undefined || value === null || value === "") return null;
   return (
     <div className="flex justify-between gap-4 border-b border-zinc-100 py-2 text-sm dark:border-zinc-800">
       <dt className="text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="font-medium">{value}</dd>
+      <dd className="text-right">
+        <span className="font-medium">{value}</span>
+        {hint && (
+          <span className="mt-0.5 block text-xs font-normal text-zinc-400 dark:text-zinc-500">
+            {hint}
+          </span>
+        )}
+      </dd>
     </div>
+  );
+}
+
+// 카탈로그 중앙값 대비 비교 힌트. value 가 없거나 표본이 없으면 아무것도 렌더하지 않는다.
+// 창업자가 자사 스펙 목표를 현존 휴머노이드 분포와 견주도록 돕는다.
+function BenchmarkHint({
+  robots,
+  field,
+  value,
+  unit,
+  medianLabel,
+}: {
+  robots: Robot[];
+  field: SpecField;
+  value: number | undefined;
+  unit?: string;
+  medianLabel: string;
+}): ReactNode {
+  const b = specBenchmark(robots, field, value);
+  if (b === null) return null;
+  const median = unit ? `${b.median} ${unit}` : `${b.median}`;
+  const delta =
+    b.deltaPct === null || b.deltaPct === 0
+      ? null
+      : `${b.deltaPct > 0 ? "▲" : "▼"}${Math.abs(b.deltaPct)}%`;
+  return (
+    <>
+      {medianLabel} {median}
+      {delta && (
+        <span
+          className={
+            b.above
+              ? "ml-1 text-emerald-600 dark:text-emerald-400"
+              : "ml-1 text-sky-600 dark:text-sky-400"
+          }
+        >
+          {delta}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -207,12 +265,41 @@ export default async function RobotDetail({
           <SpecRow
             label={t("robot.height")}
             value={robot.height ? `${robot.height} ${t("units.cm")}` : undefined}
+            hint={
+              <BenchmarkHint
+                robots={all}
+                field="height"
+                value={robot.height}
+                unit={t("units.cm")}
+                medianLabel={t("robot.median")}
+              />
+            }
           />
           <SpecRow
             label={t("robot.weight")}
             value={robot.weight ? `${robot.weight} ${t("units.kg")}` : undefined}
+            hint={
+              <BenchmarkHint
+                robots={all}
+                field="weight"
+                value={robot.weight}
+                unit={t("units.kg")}
+                medianLabel={t("robot.median")}
+              />
+            }
           />
-          <SpecRow label={t("robot.dof")} value={robot.dof} />
+          <SpecRow
+            label={t("robot.dof")}
+            value={robot.dof}
+            hint={
+              <BenchmarkHint
+                robots={all}
+                field="dof"
+                value={robot.dof}
+                medianLabel={t("robot.median")}
+              />
+            }
+          />
         </dl>
       </section>
 

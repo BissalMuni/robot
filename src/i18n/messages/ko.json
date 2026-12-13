@@ -71,6 +71,7 @@
     "height": "키",
     "weight": "무게",
     "dof": "자유도",
+    "median": "중앙값",
     "specs": "사양",
     "description": "설명",
     "gallery": "갤러리",
