@@ -687,5 +687,23 @@
       { "url": "https://www.originofbots.com/robot/star1-by-robot-era-china-details-specifications-rating", "fetchedAt": "2026-12-13T00:00:00.000Z", "verified": true },
       { "url": "https://blog.robozaps.com/b/best-humanoid-robots", "fetchedAt": "2026-12-13T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "xiaomi-cyberone",
+    "name": "CyberOne",
+    "manufacturer": "Xiaomi",
+    "country": "China",
+    "year": 2026,
+    "category": "industrial",
+    "status": "research",
+    "height": 170,
+    "weight": 66,
+    "dof": 66,
+    "description": "샤오미의 신세대 범용 휴머노이드. 2026년 8월 19일 베이징 세계로봇대회(WRC)에서 공개됐으며, 2022년 초대 모델(177cm·52kg·21자유도) 대비 크게 고도화됐다. 키 약 170cm·무게 66kg·총 66자유도(양손 합계 33자유도)로 정교한 양손 조작을 갖췄다. 공개 전 샤오미 전기차(EV) 공장에서 약 4개월간 훈련받았고, 현재는 외부 판매 없이 자사 공장에 우선 투입해 활용한다. 가격·판매 계획은 미발표. 스마트폰·가전·전기차를 아우르는 대형 제조사의 수직계열 휴머노이드 진입 사례로, 창업 관점에서 자체 제조 역량을 가진 경쟁자 분석에 중요하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://physicalailab.io/en/xiaomi-humanoid-robot-cyberone-2026-specs-factory-price/", "fetchedAt": "2026-12-14T00:00:00.000Z", "verified": true },
+      { "url": "https://humanoidindex.org/robots/cyberone", "fetchedAt": "2026-12-14T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
