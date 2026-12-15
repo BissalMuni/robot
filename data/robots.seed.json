@@ -705,5 +705,21 @@
       { "url": "https://physicalailab.io/en/xiaomi-humanoid-robot-cyberone-2026-specs-factory-price/", "fetchedAt": "2026-12-14T00:00:00.000Z", "verified": true },
       { "url": "https://humanoidindex.org/robots/cyberone", "fetchedAt": "2026-12-14T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "kimm-kairos",
+    "name": "Kairos",
+    "manufacturer": "KIMM (Korea Institute of Machinery and Materials)",
+    "country": "South Korea",
+    "year": 2026,
+    "category": "research",
+    "status": "research",
+    "height": 178,
+    "description": "한국기계연구원(KIMM)이 2026년 창립 50주년에 공개한 국산 연구용 휴머노이드. 약 6개월 만에 개발해 보행과 정밀 악력 제어 기반 악수를 구현했고, 성인 남성 키에 가까운 체급(약 178cm)이다. 'K-휴머노이드' 국가 전략의 표준 연구 플랫폼을 지향하며, 통합 로봇 학습 데이터용 '오픈 데이터 팩토리'와 연계해 전국 연구기관에 보급하는 것을 목표로 한다(v1.0 업그레이드 계획). SPG 등 국산 표준형 액추에이터를 채택해 국내 부품 공급망과 직접 연결된다. 미·중 추격을 겨냥한 한국 공공 R&D 주도 사례로, 창업 관점에서 국내 협력·플랫폼·부품 생태계 분석에 핵심이다. 무게·자유도 등 세부 스펙은 공식 미공개.",
+    "images": [],
+    "sources": [
+      { "url": "https://www.asiae.co.kr/en/article/2026052711382955214", "fetchedAt": "2026-12-16T00:00:00.000Z", "verified": true },
+      { "url": "https://www.asiae.co.kr/en/article/enterprise-CEO/2026052710433987088", "fetchedAt": "2026-12-16T00:00:00.000Z", "verified": false }
+    ]
   }
 ]

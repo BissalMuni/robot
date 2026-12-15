@@ -107,6 +107,13 @@ export const partCategories: PartCategory[] = [
         products: ["유성감속기", "하모닉 감속기(SH)", "RV 감속기(SR)"],
       },
       {
+        name: "SBB Tech (에스비비테크)",
+        country: "KR",
+        website: "http://www.sbb.co.kr/en/",
+        description: "1993년 설립(경기 김포)의 초정밀 감속기 기업. 2009년 국내 최초로 로봇 감속기를 국산화했고, 하모닉·RV형 'ROBO Drive' 스트레인웨이브 기어를 생산한다. 2026년 국내 로봇사에 휴머노이드용 스트레인웨이브 감속기 공급 계약을 공시하며 일본 하모닉드라이브·나브테스코 과점 구도에 도전하는 국산 공급사.",
+        products: ["ROBO Drive 하모닉형", "ROBO Drive RV형", "스트레인웨이브 기어"],
+      },
+      {
         name: "Leaderdrive",
         country: "CN",
         website: "https://www.leaderdrive.cn",
