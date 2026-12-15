@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { partCategories } from "@/data/parts";
-import { aggregateSuppliers, type Supplier } from "@/lib/suppliers";
+import {
+  aggregateSuppliers,
+  suppliersByCountry,
+  domesticPartCoverage,
+  type Supplier,
+} from "@/lib/suppliers";
 
 export const metadata = pageMetadata({
   title: "부품 공급사 디렉토리 | 휴머노이드 로봇",
@@ -68,6 +73,12 @@ export default function SuppliersPage() {
   const domestic = suppliers.filter((s) => s.country === "KR");
   const global = suppliers.filter((s) => s.country !== "KR");
 
+  // 공급망 집중도 요약 — 국가별 분포 + 국산 커버리지(수입 의존 부품 파악).
+  const byCountry = suppliersByCountry(suppliers);
+  const coverage = domesticPartCoverage(partCategories);
+  const domesticCovered = coverage.filter((c) => c.hasDomestic);
+  const importOnly = coverage.filter((c) => !c.hasDomestic);
+
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6">
       <header className="mb-8">
@@ -85,6 +96,45 @@ export default function SuppliersPage() {
         <p className="mt-1 text-sm text-zinc-400 dark:text-zinc-500">
           ※ 정보 제공 목적이며 본 사이트는 제휴 관계가 없습니다.
         </p>
+
+        {/* 공급망 집중도 요약 — 국가별 분포 + 국산 커버리지(수입 의존 부품). */}
+        <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                국산 부품 커버리지
+              </span>
+              <p className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                {domesticCovered.length}
+                <span className="text-zinc-400 dark:text-zinc-500">
+                  /{coverage.length} 부품군
+                </span>
+              </p>
+            </div>
+            {/* 국가별 공급사 분포 */}
+            <ul className="flex flex-wrap gap-2">
+              {byCountry.map((c) => (
+                <li
+                  key={c.country}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                >
+                  <span>{COUNTRY_LABEL[c.country] ?? c.country}</span>
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                    {c.count}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {importOnly.length > 0 && (
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+              <span className="font-medium text-amber-700 dark:text-amber-400">
+                ⚠ 수입 의존(국산 공급사 없음):
+              </span>{" "}
+              {importOnly.map((c) => c.nameKo).join(" · ")}
+            </p>
+          )}
+        </div>
       </header>
 
       <section className="mb-10">

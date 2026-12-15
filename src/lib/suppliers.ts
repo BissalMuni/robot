@@ -38,3 +38,38 @@ export function aggregateSuppliers(categories: PartCategory[]): Supplier[] {
   }
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// 국가별 공급사 수 한 줄.
+export type CountryTally = {
+  country: Vendor["country"];
+  count: number;
+};
+
+// 공급사를 국가별로 집계한다 (순수 함수). 많은 순 → 국가코드순으로 정렬해 결정적.
+// 창업자가 "공급망이 어느 나라에 쏠려 있는가(수입 의존도)"를 한눈에 보도록 돕는다.
+export function suppliersByCountry(suppliers: Supplier[]): CountryTally[] {
+  const counts = new Map<Vendor["country"], number>();
+  for (const s of suppliers) counts.set(s.country, (counts.get(s.country) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([country, count]) => ({ country, count }))
+    .sort((a, b) => b.count - a.count || a.country.localeCompare(b.country));
+}
+
+// 부품 카테고리별 "국산(KR) 공급사 존재 여부" 한 줄.
+export type DomesticCoverage = {
+  id: string;
+  nameKo: string;
+  hasDomestic: boolean; // 이 부품에 국내(KR) 공급사가 하나라도 있는가
+};
+
+// 부품 카테고리마다 국내 공급사가 있는지 집계한다 (순수 함수).
+// 국산 공급사가 없는 부품 = 창업 시 수입에 의존해야 하는 소싱 리스크 지점을 드러낸다.
+export function domesticPartCoverage(
+  categories: PartCategory[],
+): DomesticCoverage[] {
+  return categories.map((cat) => ({
+    id: cat.id,
+    nameKo: cat.nameKo,
+    hasDomestic: cat.vendors.some((v) => v.country === "KR"),
+  }));
+}

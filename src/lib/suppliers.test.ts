@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { aggregateSuppliers } from "./suppliers";
+import {
+  aggregateSuppliers,
+  suppliersByCountry,
+  domesticPartCoverage,
+} from "./suppliers";
 import { partCategories, type PartCategory } from "@/data/parts";
 
 function cat(id: string, nameKo: string, vendors: PartCategory["vendors"]): PartCategory {
@@ -47,5 +51,60 @@ describe("aggregateSuppliers", () => {
     expect(new Set(names).size).toBe(names.length);
     expect(result.length).toBeGreaterThan(0);
     for (const s of result) expect(s.parts.length).toBeGreaterThan(0);
+  });
+});
+
+// 국가가 지정된 vendor 빌더(집계 테스트용).
+const vc = (
+  name: string,
+  country: PartCategory["vendors"][number]["country"],
+): PartCategory["vendors"][number] => ({
+  name,
+  country,
+  website: "https://example.com",
+  description: "d",
+  products: [],
+});
+
+describe("suppliersByCountry", () => {
+  it("국가별로 집계하고 많은 순 → 국가코드순으로 정렬한다", () => {
+    const suppliers = aggregateSuppliers([
+      cat("a", "액추에이터", [vc("A", "KR"), vc("B", "JP"), vc("C", "KR")]),
+      cat("b", "감속기", [vc("D", "JP"), vc("E", "US")]),
+    ]);
+    const tally = suppliersByCountry(suppliers);
+    expect(tally).toEqual([
+      { country: "JP", count: 2 },
+      { country: "KR", count: 2 },
+      { country: "US", count: 1 },
+    ]);
+  });
+
+  it("빈 목록은 빈 집계를 반환한다", () => {
+    expect(suppliersByCountry([])).toEqual([]);
+  });
+
+  it("실제 데이터: 합계가 전체 공급사 수와 일치한다", () => {
+    const suppliers = aggregateSuppliers(partCategories);
+    const total = suppliersByCountry(suppliers).reduce((n, c) => n + c.count, 0);
+    expect(total).toBe(suppliers.length);
+  });
+});
+
+describe("domesticPartCoverage", () => {
+  it("부품별 국산(KR) 공급사 존재 여부를 표시한다", () => {
+    const cov = domesticPartCoverage([
+      cat("a", "액추에이터", [vc("A", "KR"), vc("B", "JP")]),
+      cat("b", "감속기", [vc("C", "JP")]),
+    ]);
+    expect(cov).toEqual([
+      { id: "a", nameKo: "액추에이터", hasDomestic: true },
+      { id: "b", nameKo: "감속기", hasDomestic: false },
+    ]);
+  });
+
+  it("실제 데이터: 모든 부품 카테고리를 빠짐없이 다룬다", () => {
+    const cov = domesticPartCoverage(partCategories);
+    expect(cov.length).toBe(partCategories.length);
   });
 });
