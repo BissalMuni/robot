@@ -28,9 +28,11 @@ const QUERY_DEBOUNCE_MS = 300;
 // 검색/필터 UI. URL 쿼리스트링을 갱신해 서버 컴포넌트 목록을 재렌더한다.
 export default function SearchFilters({
   countries,
+  manufacturers,
   decades,
 }: {
   countries: string[];
+  manufacturers: string[];
   decades: string[];
 }) {
   const t = useTranslations();
@@ -93,6 +95,7 @@ export default function SearchFilters({
   const active = hasActiveFilters({
     q: searchParams.get("q") ?? undefined,
     country: searchParams.get("country") ?? undefined,
+    manufacturer: searchParams.get("manufacturer") ?? undefined,
     category: searchParams.get("category") ?? undefined,
     status: searchParams.get("status") ?? undefined,
     decade: searchParams.get("decade") ?? undefined,
@@ -129,6 +132,22 @@ export default function SearchFilters({
           </option>
         ))}
       </select>
+
+      {manufacturers.length > 0 && (
+        <select
+          value={searchParams.get("manufacturer") ?? ""}
+          onChange={(e) => setParam("manufacturer", e.target.value)}
+          className={selectClass}
+          aria-label={t("search.manufacturer")}
+        >
+          <option value="">{`${t("search.manufacturer")}: ${t("search.all")}`}</option>
+          {manufacturers.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
+      )}
 
       <select
         value={searchParams.get("category") ?? ""}

@@ -32,6 +32,7 @@
     "placeholder": "이름·제조사·국가로 검색",
     "filters": "필터",
     "country": "국가",
+    "manufacturer": "제조사",
     "category": "용도",
     "status": "상태",
     "decade": "연대",

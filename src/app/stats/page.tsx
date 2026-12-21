@@ -6,7 +6,6 @@ import {
   decadeBucket,
   maxCount,
   statFilterHref,
-  statQueryHref,
   commercialShare,
   numericDistribution,
   type Tally,
@@ -110,12 +109,12 @@ export default async function StatsPage() {
           label={(k) => countryWithFlag(k)}
           href={(k) => statFilterHref("country", k)}
         />
-        {/* 제조사별 — 시장 주요 플레이어 파악용. 전용 필터가 없어 검색(?q=)으로 연결한다. */}
+        {/* 제조사별 — 시장 주요 플레이어 파악용. 제조사 전용 필터(?manufacturer=)로 정확히 연결한다. */}
         <StatSection
           title="제조사별"
           tallies={byManufacturer}
           label={(k) => k}
-          href={(k) => statQueryHref(k)}
+          href={(k) => statFilterHref("manufacturer", k)}
         />
         <StatSection
           title="용도별"

@@ -7,6 +7,7 @@ import { decadeBucket } from "./stats";
 export interface RobotFilters {
   query?: string; // 이름·제조사·설명 텍스트 검색
   country?: string;
+  manufacturer?: string; // 제조사 정확 일치(경쟁사별 모델 훑기용)
   category?: RobotCategory;
   status?: RobotStatus;
   decade?: string; // 출시 연대 버킷(예: "2020s"). decadeBucket() 형식과 동일.
@@ -22,6 +23,7 @@ const isDecadeKey = (v: string): boolean => /^\d{3}0s$/.test(v);
 export function parseRobotFilters(raw: {
   q?: string;
   country?: string;
+  manufacturer?: string;
   category?: string;
   status?: string;
   decade?: string;
@@ -30,10 +32,12 @@ export function parseRobotFilters(raw: {
   const status = RobotStatus.safeParse(raw.status);
   const query = raw.q?.trim();
   const country = raw.country?.trim();
+  const manufacturer = raw.manufacturer?.trim();
   const decade = raw.decade?.trim();
   return {
     query: query || undefined,
     country: country || undefined,
+    manufacturer: manufacturer || undefined,
     category: category.success ? category.data : undefined,
     status: status.success ? status.data : undefined,
     decade: decade && isDecadeKey(decade) ? decade : undefined,
@@ -45,6 +49,7 @@ export function parseRobotFilters(raw: {
 export function hasActiveFilters(raw: {
   q?: string;
   country?: string;
+  manufacturer?: string;
   category?: string;
   status?: string;
   decade?: string;
@@ -53,8 +58,14 @@ export function hasActiveFilters(raw: {
   const f = parseRobotFilters(raw);
   const sortActive = parseRobotSort(raw.sort) !== DEFAULT_ROBOT_SORT;
   return (
-    Boolean(f.query || f.country || f.category || f.status || f.decade) ||
-    sortActive
+    Boolean(
+      f.query ||
+        f.country ||
+        f.manufacturer ||
+        f.category ||
+        f.status ||
+        f.decade,
+    ) || sortActive
   );
 }
 
@@ -73,6 +84,8 @@ export function searchRobots(robots: Robot[], filters: RobotFilters): Robot[] {
       if (!haystack.includes(q)) return false;
     }
     if (filters.country && robot.country !== filters.country) return false;
+    if (filters.manufacturer && robot.manufacturer !== filters.manufacturer)
+      return false;
     if (filters.category && robot.category !== filters.category) return false;
     if (filters.status && robot.status !== filters.status) return false;
     if (filters.decade && decadeBucket(robot.year) !== filters.decade)
@@ -165,6 +178,14 @@ export function sortRobots(
 // 필터 UI 옵션 생성: 데이터에 실제로 존재하는 국가 목록(정렬·중복 제거).
 export function availableCountries(robots: Robot[]): string[] {
   return [...new Set(robots.map((r) => r.country))].sort((a, b) =>
+    a.localeCompare(b),
+  );
+}
+
+// 필터 UI 옵션 생성: 데이터에 실제로 존재하는 제조사 목록(정렬·중복 제거).
+// 창업자가 특정 경쟁사(제조사)의 모델만 정확히 추려 보도록 돕는다.
+export function availableManufacturers(robots: Robot[]): string[] {
+  return [...new Set(robots.map((r) => r.manufacturer))].sort((a, b) =>
     a.localeCompare(b),
   );
 }

@@ -32,6 +32,7 @@
     "placeholder": "Search by name, manufacturer, or country",
     "filters": "Filters",
     "country": "Country",
+    "manufacturer": "Manufacturer",
     "category": "Category",
     "status": "Status",
     "decade": "Decade",

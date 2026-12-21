@@ -6,6 +6,7 @@ import SearchFilters from "@/components/SearchFilters";
 import { getAllRobots } from "@/lib/robots/store";
 import {
   availableCountries,
+  availableManufacturers,
   availableDecades,
   parseRobotFilters,
   parseRobotSort,
@@ -41,6 +42,7 @@ export default async function Home({
   searchParams: Promise<{
     q?: string;
     country?: string;
+    manufacturer?: string;
     category?: string;
     status?: string;
     decade?: string;
@@ -89,6 +91,7 @@ export default async function Home({
       <section className="mb-6 flex flex-col gap-3">
         <SearchFilters
           countries={availableCountries(all)}
+          manufacturers={availableManufacturers(all)}
           decades={availableDecades(all)}
         />
         <p

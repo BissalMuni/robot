@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   searchRobots,
   availableCountries,
+  availableManufacturers,
   availableDecades,
   parseRobotFilters,
   parseRobotSort,
@@ -79,6 +80,12 @@ describe("searchRobots", () => {
 
   it("카테고리/상태 필터를 조합한다", () => {
     expect(searchRobots(data, { category: "general", status: "concept" }).map((r) => r.id)).toEqual(["3"]);
+  });
+
+  it("제조사 필터는 정확히 일치하는 것만 반환한다(부분일치 아님)", () => {
+    expect(searchRobots(data, { manufacturer: "Tesla" }).map((r) => r.id)).toEqual(["3"]);
+    // 존재하지 않는 제조사는 0건
+    expect(searchRobots(data, { manufacturer: "Tes" })).toEqual([]);
   });
 
   it("일치 항목이 없으면 빈 배열", () => {
@@ -272,6 +279,8 @@ describe("hasActiveFilters", () => {
     expect(hasActiveFilters({ status: "commercial" })).toBe(true);
     expect(hasActiveFilters({ decade: "2020s" })).toBe(true);
     expect(hasActiveFilters({ decade: "2023s" })).toBe(false); // 형식 틀림 → 무시
+    expect(hasActiveFilters({ manufacturer: "Tesla" })).toBe(true);
+    expect(hasActiveFilters({ manufacturer: "  " })).toBe(false); // 공백뿐 → 무시
   });
 
   it("비기본 정렬이면 true, 기본 정렬이면 false", () => {
@@ -293,6 +302,16 @@ describe("hasActiveFilters", () => {
 describe("availableCountries", () => {
   it("중복을 제거하고 정렬한다", () => {
     expect(availableCountries(data)).toEqual(["Japan", "United States"]);
+  });
+});
+
+describe("availableManufacturers", () => {
+  it("중복을 제거하고 이름순 정렬한다", () => {
+    expect(availableManufacturers(data)).toEqual([
+      "Boston Dynamics",
+      "SoftBank",
+      "Tesla",
+    ]);
   });
 });
 
