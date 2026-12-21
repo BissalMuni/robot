@@ -721,5 +721,23 @@
       { "url": "https://www.asiae.co.kr/en/article/2026052711382955214", "fetchedAt": "2026-12-16T00:00:00.000Z", "verified": true },
       { "url": "https://www.asiae.co.kr/en/article/enterprise-CEO/2026052710433987088", "fetchedAt": "2026-12-16T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "wirobotics-allex-02",
+    "name": "ALLEX-02",
+    "manufacturer": "WIRobotics",
+    "country": "South Korea",
+    "year": 2027,
+    "category": "research",
+    "status": "research",
+    "height": 180,
+    "weight": 120,
+    "dof": 52,
+    "description": "한국 로봇 스타트업 WIRobotics의 모바일 휴머노이드로 CES 2027에서 공개된다. 키 180cm·무게 120kg·총 52자유도(팔 7×2, 손 15×2, 목·허리·하체 5, 모바일 베이스 3)이며, 손끝에 최대 40N의 힘을 가하면서 별도 촉각 센서 없이 0.49N 수준의 미세 힘까지 감지하는 전신 힘 감지가 특징이다. 양팔 각 3kg·훅 그립 30kg 초과 적재, 4륜 구동·4륜 조향(4WD/4WS)으로 최고 1.5m/s 전방향 이동한다. 전원이 꺼져도 구조를 유지하는 기계식 중력 보상 설계를 적용했다. 2027년 한국·미국에 연구 플랫폼으로 공급하고 2028년 양산 모델을 계획한다. 한국 스타트업의 고자유도 연구 플랫폼 경쟁 사례로 창업 관점에서 중요하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body", "fetchedAt": "2026-12-18T00:00:00.000Z", "verified": true },
+      { "url": "https://technode.global/prnasia/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027/", "fetchedAt": "2026-12-18T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
