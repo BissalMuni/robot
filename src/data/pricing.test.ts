@@ -10,6 +10,9 @@ import {
   isKoreaAvailable,
   koreaAvailableCount,
   pricingItemListJsonLd,
+  priceTier,
+  priceTierLabel,
+  type PricingEntry,
 } from "./pricing";
 
 // 카탈로그(seed + collected)의 로봇 id 집합. robotId 참조 무결성 검증용.
@@ -219,5 +222,43 @@ describe("pricingItemListJsonLd", () => {
       "https://x.com/",
     ).itemListElement as { url?: string }[];
     expect(first.url).toBe(`https://x.com/robots/${pricingEntries[0].robotId}`);
+  });
+});
+
+describe("priceTier", () => {
+  const mk = (priceFromUsd?: number): PricingEntry => ({
+    id: "t",
+    model: "T",
+    maker: "M",
+    country: "KR",
+    priceLabel: "x",
+    basis: "purchase",
+    availability: "a",
+    priceFromUsd,
+    sources: [],
+  });
+
+  it("경계값으로 보급형/중급/프리미엄을 가른다", () => {
+    expect(priceTier(mk(5900))).toBe("budget");
+    expect(priceTier(mk(29999))).toBe("budget");
+    expect(priceTier(mk(30000))).toBe("mid"); // 30k 이상은 중급
+    expect(priceTier(mk(99999))).toBe("mid");
+    expect(priceTier(mk(100000))).toBe("premium"); // 100k 이상은 프리미엄
+  });
+
+  it("진입가가 없으면 na 를 반환한다", () => {
+    expect(priceTier(mk(undefined))).toBe("na");
+  });
+
+  it("모든 tier 값에 라벨이 정의돼 있다", () => {
+    for (const t of ["budget", "mid", "premium", "na"] as const) {
+      expect(priceTierLabel[t]?.length ?? 0).toBeGreaterThan(0);
+    }
+  });
+
+  it("실제 데이터: 모든 항목이 유효한 tier 로 분류된다", () => {
+    for (const e of pricingEntries) {
+      expect(["budget", "mid", "premium", "na"]).toContain(priceTier(e));
+    }
   });
 });

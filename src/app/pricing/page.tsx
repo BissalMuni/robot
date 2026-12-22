@@ -10,6 +10,8 @@ import {
   isKoreaAvailable,
   koreaAvailableCount,
   pricingItemListJsonLd,
+  priceTier,
+  priceTierLabel,
   type PricingBasis,
 } from "@/data/pricing";
 
@@ -35,6 +37,14 @@ const basisClass: Record<string, string> = {
   subscription:
     "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
   contact: "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+};
+
+// 가격대(tier) 배지 색상 — 저가→고가로 색을 올린다(zinc 테마 + 단계 강조).
+const tierClass: Record<string, string> = {
+  budget: "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
+  mid: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+  premium: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
+  na: "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
 };
 
 const TH = "px-4 py-3 text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400";
@@ -197,8 +207,13 @@ export default async function PricingPage({
                     {e.country}
                   </span>
                 </td>
-                <td className={`${TD} font-mono tabular-nums whitespace-nowrap`}>
-                  {e.priceLabel}
+                <td className={`${TD} whitespace-nowrap`}>
+                  <span className="font-mono tabular-nums">{e.priceLabel}</span>
+                  <span
+                    className={`mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-medium ${tierClass[priceTier(e)]}`}
+                  >
+                    {priceTierLabel[priceTier(e)]}
+                  </span>
                 </td>
                 <td className={TD}>
                   <span

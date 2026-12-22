@@ -320,3 +320,24 @@ export function koreaAvailableCount(
 ): number {
   return entries.filter(isKoreaAvailable).length;
 }
+
+// 진입가 기준 가격대 분류. 창업자가 "보급형/중급/프리미엄" 포지셔닝을 한눈에 보도록 돕는다.
+export type PriceTier = "budget" | "mid" | "premium" | "na";
+
+export const priceTierLabel: Record<PriceTier, string> = {
+  budget: "보급형",
+  mid: "중급",
+  premium: "프리미엄",
+  na: "별도",
+};
+
+// priceFromUsd(일시불/공개 진입가) 기준 가격대를 매긴다 (순수 함수).
+// 경계: 보급형 < US$30,000 ≤ 중급 < US$100,000 ≤ 프리미엄.
+// 진입가가 없으면(리스/구독/견적 전용) "na".
+export function priceTier(entry: PricingEntry): PriceTier {
+  const v = entry.priceFromUsd;
+  if (v === undefined) return "na";
+  if (v < 30000) return "budget";
+  if (v < 100000) return "mid";
+  return "premium";
+}
