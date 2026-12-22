@@ -206,6 +206,22 @@ export const pricingEntries: PricingEntry[] = [
       { url: "https://humanoid.guide/product/phantom-mk-2/", fetchedAt: "2026-12-12T00:00:00.000Z", verified: false },
     ],
   },
+  {
+    id: "xpeng-iron",
+    priceFromUsd: 45000,
+    robotId: "xpeng-iron",
+    model: "XPeng IRON",
+    maker: "XPeng",
+    country: "China",
+    priceLabel: "30만 위안 초과(약 US$45,000)",
+    basis: "purchase",
+    availability: "예고(양산 2027.1·정식 출시 2027 2분기)",
+    note: "중국 EV기업 XPeng의 소비자용 휴머노이드. 2026년 12월 가격을 30만 위안(약 US$44,740) 이상으로 공개, 약 50% 매출총이익률을 노린다. 초기 물량의 약 98%는 매장 안내·도슨트 등 상업 파트너에 우선 공급하며 하반기 글로벌 인도 예정.",
+    sources: [
+      { url: "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740/", fetchedAt: "2026-12-20T00:00:00.000Z", verified: true },
+      { url: "https://electrek.co/2026/12/05/xpeng-puts-a-bullish-price-on-its-consumer-humanoid-robots/", fetchedAt: "2026-12-20T00:00:00.000Z", verified: false },
+    ],
+  },
 ];
 
 // 카탈로그 로봇 id 로 해당 가격 정보를 찾는다(상세 페이지의 가격 배지용). 없으면 undefined.
