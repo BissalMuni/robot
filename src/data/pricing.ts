@@ -222,6 +222,20 @@ export const pricingEntries: PricingEntry[] = [
       { url: "https://electrek.co/2026/12/05/xpeng-puts-a-bullish-price-on-its-consumer-humanoid-robots/", fetchedAt: "2026-12-20T00:00:00.000Z", verified: false },
     ],
   },
+  {
+    id: "digit",
+    robotId: "digit",
+    model: "Agility Digit",
+    maker: "Agility Robotics",
+    country: "United States",
+    priceLabel: "RaaS 약 US$250,000/대 · 운영 US$10~25/시간",
+    basis: "lease",
+    availability: "상업 배치 중(RaaS, 약 75대·4개 고객사)",
+    note: "서비스형 로봇(RaaS)으로 공급하는 물류 휴머노이드. 대당 약 US$250,000, 운영비 시간당 US$10~25(장기 목표 US$2~3). GXO·Schaeffler·토요타 캐나다·메르카도리브레에 배치. 일시불 구매가는 미공개(리스/RaaS 중심).",
+    sources: [
+      { url: "https://nexi.fund/agility-digit-commercial-deployment-2026/", fetchedAt: "2026-12-22T00:00:00.000Z", verified: true },
+    ],
+  },
 ];
 
 // 카탈로그 로봇 id 로 해당 가격 정보를 찾는다(상세 페이지의 가격 배지용). 없으면 undefined.
