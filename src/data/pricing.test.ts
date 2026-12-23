@@ -12,6 +12,7 @@ import {
   pricingItemListJsonLd,
   priceTier,
   priceTierLabel,
+  filterByTier,
   type PricingEntry,
 } from "./pricing";
 
@@ -260,5 +261,38 @@ describe("priceTier", () => {
     for (const e of pricingEntries) {
       expect(["budget", "mid", "premium", "na"]).toContain(priceTier(e));
     }
+  });
+});
+
+describe("filterByTier", () => {
+  const mk = (id: string, priceFromUsd?: number): PricingEntry => ({
+    id,
+    model: id,
+    maker: "M",
+    country: "KR",
+    priceLabel: "x",
+    basis: "purchase",
+    availability: "a",
+    priceFromUsd,
+    sources: [],
+  });
+  const data: PricingEntry[] = [
+    mk("a", 5900), // budget
+    mk("b", 45000), // mid
+    mk("c", 120000), // premium
+    mk("d", undefined), // na
+  ];
+
+  it("가격대(tier)로 정확히 거른다", () => {
+    expect(filterByTier(data, "budget").map((e) => e.id)).toEqual(["a"]);
+    expect(filterByTier(data, "mid").map((e) => e.id)).toEqual(["b"]);
+    expect(filterByTier(data, "premium").map((e) => e.id)).toEqual(["c"]);
+    expect(filterByTier(data, "na").map((e) => e.id)).toEqual(["d"]);
+  });
+
+  it("tier 가 없거나 알 수 없으면 전체를 반환한다(동작 보존)", () => {
+    expect(filterByTier(data).map((e) => e.id)).toEqual(["a", "b", "c", "d"]);
+    expect(filterByTier(data, "").map((e) => e.id)).toHaveLength(4);
+    expect(filterByTier(data, "bogus").map((e) => e.id)).toHaveLength(4);
   });
 });

@@ -355,3 +355,12 @@ export function priceTier(entry: PricingEntry): PriceTier {
   if (v < 100000) return "mid";
   return "premium";
 }
+
+// 가격대(tier)로 가격 항목을 거른다. tier 가 없거나 알 수 없는 값이면 전체를 반환한다(동작 보존).
+export function filterByTier(
+  entries: PricingEntry[],
+  tier?: string,
+): PricingEntry[] {
+  if (!tier || !(tier in priceTierLabel)) return entries;
+  return entries.filter((e) => priceTier(e) === tier);
+}

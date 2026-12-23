@@ -12,7 +12,9 @@ import {
   pricingItemListJsonLd,
   priceTier,
   priceTierLabel,
+  filterByTier,
   type PricingBasis,
+  type PriceTier,
 } from "@/data/pricing";
 
 // USD 요약값 표기(천단위 구분). 값이 없으면 "—".
@@ -52,15 +54,28 @@ const TD = "px-4 py-3 align-top text-sm text-zinc-700 dark:text-zinc-300";
 
 // 구매 형태 필터 칩 순서.
 const BASIS_ORDER: PricingBasis[] = ["purchase", "lease", "subscription", "contact"];
+// 가격대 필터 칩 순서(저가 → 고가 → 별도).
+const TIER_ORDER: PriceTier[] = ["budget", "mid", "premium", "na"];
+
+// basis·tier 두 필터를 함께 유지하는 /pricing 쿼리 URL 을 만든다(한쪽을 바꿔도 다른 쪽 보존).
+function pricingHref(basis?: string, tier?: string): string {
+  const params = new URLSearchParams();
+  if (basis) params.set("basis", basis);
+  if (tier) params.set("tier", tier);
+  const qs = params.toString();
+  return qs ? `/pricing?${qs}` : "/pricing";
+}
 
 export default async function PricingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ basis?: string }>;
+  searchParams: Promise<{ basis?: string; tier?: string }>;
 }) {
-  const { basis } = await searchParams;
-  const entries = filterByBasis(pricingEntries, basis);
+  const { basis, tier } = await searchParams;
   const activeBasis = basis && basis in basisLabel ? basis : undefined;
+  const activeTier = tier && tier in priceTierLabel ? tier : undefined;
+  // basis·tier 를 모두 적용한 목록(표·요약이 함께 갱신된다).
+  const entries = filterByTier(filterByBasis(pricingEntries, basis), tier);
   const cheapest = cheapestEntry(entries);
   const stats = priceStats(entries);
   const koreaCount = koreaAvailableCount(entries);
@@ -132,24 +147,57 @@ export default async function PricingPage({
           </p>
         )}
 
-        {/* 구매 형태 필터 — 창업자가 "바로 살 수 있는(구매)" 모델만 추리기 좋게. */}
+        {/* 구매 형태 필터 — 창업자가 "바로 살 수 있는(구매)" 모델만 추리기 좋게. 가격대(tier) 선택은 유지. */}
         <nav aria-label="구매 형태 필터" className="mt-4 flex flex-wrap gap-2">
           <Link
-            href="/pricing"
+            href={pricingHref(undefined, activeTier)}
             className={`${chipBase} ${activeBasis ? chipInactive : chipActive}`}
           >
-            전체 <span className="ml-1 text-xs opacity-70">{pricingEntries.length}</span>
+            전체{" "}
+            <span className="ml-1 text-xs opacity-70">
+              {filterByTier(pricingEntries, tier).length}
+            </span>
           </Link>
           {BASIS_ORDER.map((b) => {
-            const count = pricingEntries.filter((e) => e.basis === b).length;
+            const count = filterByTier(pricingEntries, tier).filter(
+              (e) => e.basis === b,
+            ).length;
             if (count === 0) return null;
             return (
               <Link
                 key={b}
-                href={`/pricing?basis=${b}`}
+                href={pricingHref(b, activeTier)}
                 className={`${chipBase} ${activeBasis === b ? chipActive : chipInactive}`}
               >
                 {basisLabel[b]} <span className="ml-1 text-xs opacity-70">{count}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* 가격대 필터 — 창업 가격 포지셔닝 조사용. 구매 형태(basis) 선택은 유지. */}
+        <nav aria-label="가격대 필터" className="mt-2 flex flex-wrap gap-2">
+          <Link
+            href={pricingHref(activeBasis, undefined)}
+            className={`${chipBase} ${activeTier ? chipInactive : chipActive}`}
+          >
+            전 가격대{" "}
+            <span className="ml-1 text-xs opacity-70">
+              {filterByBasis(pricingEntries, basis).length}
+            </span>
+          </Link>
+          {TIER_ORDER.map((tr) => {
+            const count = filterByBasis(pricingEntries, basis).filter(
+              (e) => priceTier(e) === tr,
+            ).length;
+            if (count === 0) return null;
+            return (
+              <Link
+                key={tr}
+                href={pricingHref(activeBasis, tr)}
+                className={`${chipBase} ${activeTier === tr ? chipActive : chipInactive}`}
+              >
+                {priceTierLabel[tr]} <span className="ml-1 text-xs opacity-70">{count}</span>
               </Link>
             );
           })}
