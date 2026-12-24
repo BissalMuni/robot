@@ -740,5 +740,23 @@
       { "url": "https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body", "fetchedAt": "2026-12-18T00:00:00.000Z", "verified": true },
       { "url": "https://technode.global/prnasia/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027/", "fetchedAt": "2026-12-18T00:00:00.000Z", "verified": false }
     ]
+  },
+  {
+    "id": "fourier-gr-3",
+    "name": "GR-3",
+    "manufacturer": "Fourier Intelligence",
+    "country": "China",
+    "year": 2025,
+    "category": "healthcare",
+    "status": "commercial",
+    "height": 165,
+    "weight": 71,
+    "dof": 55,
+    "description": "푸리에 인텔리전스(상하이)의 첫 풀사이즈 돌봄 특화 휴머노이드. 2025년 8월 공개돼 CES 2026에 전시됐다. 키 165cm·무게 71kg·총 55자유도(손 12자유도×2)이며, 소프트 쉘에 31개 압력 센서를 심어 환자·고령자와의 안전한 물리적 상호작용에 특화했다. 보행 약 6.1km/h, 핫스왑 교체형 배터리를 쓴다. 2026년 6월 말레이시아 PERKESO 재활센터에서 인지훈련·가이드 실증을 진행했다. 가격은 공식 미공개(보도상 약 US$80,000~170,000 추정). 고령화·돌봄 시장을 겨냥한 헬스케어 휴머노이드로 창업 관점에서 의료·실버 세그먼트 분석에 유용하다.",
+    "images": [],
+    "sources": [
+      { "url": "https://humanoidindex.org/robots/gr-3", "fetchedAt": "2026-12-24T00:00:00.000Z", "verified": true },
+      { "url": "https://robotsourced.com/robots/humanoids/fourier-gr3/", "fetchedAt": "2026-12-24T00:00:00.000Z", "verified": false }
+    ]
   }
 ]
