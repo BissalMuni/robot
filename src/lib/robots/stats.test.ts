@@ -7,6 +7,7 @@ import {
   statQueryHref,
   commercialShare,
   numericDistribution,
+  statusByCategory,
 } from "./stats";
 import { parseRobotFilters } from "./search";
 import type { Robot } from "./types";
@@ -175,5 +176,40 @@ describe("statQueryHref", () => {
     const href = statQueryHref(maker);
     const raw = decodeURIComponent(href.split("=")[1]);
     expect(parseRobotFilters({ q: raw }).query).toBe(maker);
+  });
+});
+
+describe("statusByCategory", () => {
+  const robots: Robot[] = [
+    robot({ id: "1", category: "industrial", status: "commercial" }),
+    robot({ id: "2", category: "industrial", status: "research" }),
+    robot({ id: "3", category: "industrial", status: "commercial" }),
+    robot({ id: "4", category: "service", status: "concept" }),
+    robot({ id: "5", category: "healthcare", status: "commercial" }),
+  ];
+
+  it("용도별 상태 교차 집계와 합계를 낸다", () => {
+    const rows = statusByCategory(robots);
+    const ind = rows.find((r) => r.category === "industrial")!;
+    expect(ind).toMatchObject({ commercial: 2, research: 1, concept: 0, total: 3 });
+    const svc = rows.find((r) => r.category === "service")!;
+    expect(svc).toMatchObject({ commercial: 0, research: 0, concept: 1, total: 1 });
+  });
+
+  it("총합 많은 순 → 용도명 순으로 정렬한다", () => {
+    const rows = statusByCategory(robots);
+    expect(rows[0].category).toBe("industrial"); // total 3 으로 최다
+    // healthcare·service 는 total 1 동점 → 용도명 알파벳순
+    expect(rows.slice(1).map((r) => r.category)).toEqual(["healthcare", "service"]);
+  });
+
+  it("각 행의 상태 합은 total 과 같다(정합성)", () => {
+    for (const r of statusByCategory(robots)) {
+      expect(r.commercial + r.research + r.concept).toBe(r.total);
+    }
+  });
+
+  it("빈 입력은 빈 배열", () => {
+    expect(statusByCategory([])).toEqual([]);
   });
 });

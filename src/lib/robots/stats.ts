@@ -78,3 +78,32 @@ export function statFilterHref(
 export function statQueryHref(query: string): string {
   return `/?q=${encodeURIComponent(query)}`;
 }
+
+// 용도(category)별 상태(상용/연구/컨셉) 교차 집계 한 줄.
+export type CategoryStatusRow = {
+  category: string;
+  commercial: number;
+  research: number;
+  concept: number;
+  total: number;
+};
+
+// 용도별로 상태 분포를 교차 집계한다 (순수 함수). 총합 많은 순 → 용도명 순으로 정렬.
+// 창업자가 "어느 용도 세그먼트가 이미 상용화됐고(경쟁 치열), 어디가 아직 연구·컨셉 단계인가(진입 여지)"를
+// 한눈에 보도록 돕는다.
+export function statusByCategory(robots: Robot[]): CategoryStatusRow[] {
+  const map = new Map<string, CategoryStatusRow>();
+  for (const r of robots) {
+    const row =
+      map.get(r.category) ??
+      { category: r.category, commercial: 0, research: 0, concept: 0, total: 0 };
+    if (r.status === "commercial") row.commercial += 1;
+    else if (r.status === "research") row.research += 1;
+    else if (r.status === "concept") row.concept += 1;
+    row.total += 1;
+    map.set(r.category, row);
+  }
+  return [...map.values()].sort(
+    (a, b) => b.total - a.total || a.category.localeCompare(b.category),
+  );
+}

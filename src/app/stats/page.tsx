@@ -8,6 +8,7 @@ import {
   statFilterHref,
   commercialShare,
   numericDistribution,
+  statusByCategory,
   type Tally,
 } from "@/lib/robots/stats";
 import { StatBar } from "@/components/StatBar";
@@ -66,6 +67,8 @@ export default async function StatsPage() {
   const byStatus = tally(robots, (r) => r.status);
   const byDecade = tally(robots, (r) => decadeBucket(r.year));
   const share = commercialShare(robots);
+  // 용도×상태 교차표 — 어느 세그먼트가 상용화됐는지(경쟁) vs 연구·컨셉(진입 여지).
+  const catStatus = statusByCategory(robots);
 
   // 수치형 스펙 분포(값이 있는 로봇만) — 제품 설계 시 현존 휴머노이드 벤치마크용.
   const specStats = [
@@ -128,6 +131,55 @@ export default async function StatsPage() {
           label={(k) => t(`status.${k}`)}
           href={(k) => statFilterHref("status", k)}
         />
+
+        {/* 용도별 상용화 현황(용도×상태 교차표) — 상용 비중이 높은 세그먼트는 경쟁이,
+            연구·컨셉이 많은 세그먼트는 진입 여지가 크다는 신호. 용도명은 해당 필터로 연결. */}
+        {catStatus.length > 0 && (
+          <section>
+            <h2 className="mb-4 text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+              용도별 상용화 현황
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60">
+                    <th scope="col" className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400">용도</th>
+                    <th scope="col" className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">{t("status.commercial")}</th>
+                    <th scope="col" className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400">{t("status.research")}</th>
+                    <th scope="col" className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400">{t("status.concept")}</th>
+                    <th scope="col" className="px-4 py-2 text-right text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400">합계</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {catStatus.map((row) => (
+                    <tr key={row.category} className="border-b border-zinc-100 last:border-0 dark:border-zinc-800/60">
+                      <td className="px-4 py-2">
+                        <Link
+                          href={statFilterHref("category", row.category)}
+                          className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
+                        >
+                          {t(`category.${row.category}`)}
+                        </Link>
+                      </td>
+                      <td className="px-4 py-2 text-right font-mono tabular-nums font-semibold text-emerald-700 dark:text-emerald-300">
+                        {row.commercial || "·"}
+                      </td>
+                      <td className="px-4 py-2 text-right font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                        {row.research || "·"}
+                      </td>
+                      <td className="px-4 py-2 text-right font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                        {row.concept || "·"}
+                      </td>
+                      <td className="px-4 py-2 text-right font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
+                        {row.total}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         {/* 연대(decade)별 — 홈 카탈로그의 ?decade= 필터로 연결한다.
             단, 연도 미상("unknown")은 대응 필터 값이 없어 링크를 걸지 않는다. */}
         <StatSection
